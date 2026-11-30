@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تعلّم الإنجليزية من الصفر — Amr Mahdey</title>
+<title>Learn English from Zero — Amr Mahdey</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1B33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23FFD666' font-family='sans-serif' font-weight='bold'%3E%D9%85%3C/text%3E%3C/svg%3E">
-<meta name="description" content="موقع مجاني لتعلم الإنجليزية من الصفر بالعربي: الحروف والأرقام، 321 كلمة، 210 جمل، 20 قاعدة، إنجليزي الشغل والدعم الفني، وتدريب يومي.">
-<script>try{var _l=localStorage.getItem('eng-lang')||'en';document.documentElement.lang=_l;document.documentElement.dir=_l==='ar'?'rtl':'ltr';}catch(e){document.documentElement.lang='en';document.documentElement.dir='ltr';}</script>
+<meta name="description" content="Free website to learn English from zero: the alphabet and numbers, 321 words, 210 sentences, 20 grammar rules, work and IT support English, and daily practice.">
+<script>try{var _k='amr-lang-v1',_l=localStorage.getItem(_k);if(!_l){_l=localStorage.getItem('eng-lang');if(_l){try{localStorage.setItem(_k,_l);}catch(e){}}}_l=_l||'en';if(['ar','en','fr','it','es','de','tr'].indexOf(_l)<0)_l='en';document.documentElement.lang=_l;document.documentElement.dir=_l==='ar'?'rtl':'ltr';}catch(e){document.documentElement.lang='en';document.documentElement.dir='ltr';}</script>
 <style>
 :root{
   --navy-950:#0A1B33; --navy-900:#10233F; --navy-800:#16365C; --brand:#1F4E8C; --brand-2:#2E6DB4;
@@ -35,6 +35,14 @@ nav a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
 .btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:.9rem;font-family:inherit}
 .btn.primary{background:var(--gold-500);border-color:var(--gold-500);color:#1A1405;font-weight:700}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#1A1405;font-weight:700}
+/* LANG-MENU v1 (portal pattern): 7-language dropdown in the header */
+.lang-wrap{position:relative;flex:none}
+#langBtn::after{content:"▾";font-size:11px;line-height:1}
+.lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;min-width:190px;max-width:calc(100vw - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(10,27,51,.25);padding:6px;z-index:50}
+.lang-menu [role="menuitemradio"]{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 12px;background:none;border:0;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:start;font-family:inherit}
+.lang-menu [role="menuitemradio"]:hover,.lang-menu [role="menuitemradio"]:focus-visible{background:var(--surface-2)}
+.lang-menu [role="menuitemradio"] .lang-check{visibility:hidden;color:var(--brand);font-weight:800}
+.lang-menu [role="menuitemradio"].on .lang-check{visibility:visible}
 .hero{background:linear-gradient(135deg,var(--navy-900),var(--navy-800));color:#fff;padding:48px 0 56px;text-align:center}
 .hero h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.4}
 .hero h1 span{color:var(--gold)}
@@ -247,7 +255,7 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
       <a href="#ref">مرجعي</a>
     </nav>
     <button class="btn" id="themeBtn" type="button">🌙 ليلي</button>
-    <button class="btn primary" id="langBtn" type="button">عربي</button>
+    <div class="lang-wrap"><button class="btn primary" id="langBtn" type="button" aria-label="Language" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">🌐 <span id="langLabel">English</span></button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
   </div>
 </header>
 
@@ -270,7 +278,7 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
 <section class="hero">
   <div class="wrap">
     <h1>تعلّم <span>الإنجليزية من الصفر</span> — بالعربي، خطوة خطوة</h1>
-    <p>موقع مجاني بالكامل، من غير تسجيل ومن غير فلوس. معمول للي ميعرفش أي حاجة في الإنجليزي خالص: هتبدأ من الحروف، وتوصل إنك تتكلم جمل كاملة في الشغل والحياة — وكل حاجة هنا مرجع ترجع له في أي وقت. الموقع بالإنجليزي افتراضياً، وزر «عربي» فوق بيقلب كل حاجة للعربي.</p>
+    <p>موقع مجاني بالكامل، من غير تسجيل ومن غير فلوس. معمول للي ميعرفش أي حاجة في الإنجليزي خالص: هتبدأ من الحروف، وتوصل إنك تتكلم جمل كاملة في الشغل والحياة — وكل حاجة هنا مرجع ترجع له في أي وقت. الموقع بالإنجليزي افتراضياً، وقائمة اللغة فوق تتيح لك التبديل إلى العربية أو أي لغة أخرى.</p>
     <div class="cta">
       <a class="btn gold" href="#zero">ابدأ من الصفر ←</a>
       <a class="btn" href="#practice" style="color:#fff;background:transparent;border-color:#fff">تدرّب اليوم</a>
@@ -466,10 +474,10 @@ const root=document.documentElement;
 document.getElementById('themeBtn').addEventListener('click',()=>{
   const dark=root.getAttribute('data-theme')==='dark';
   root.setAttribute('data-theme',dark?'light':'dark');
-  document.getElementById('themeBtn').textContent=dark?'🌙 ليلي':'☀️ نهاري';
+  updateThemeBtn();
   try{localStorage.setItem('eng-theme',dark?'light':'dark')}catch(e){}
 });
-try{if(localStorage.getItem('eng-theme')==='dark'){root.setAttribute('data-theme','dark');document.getElementById('themeBtn').textContent='☀️ نهاري'}}catch(e){}
+try{if(localStorage.getItem('eng-theme')==='dark'){root.setAttribute('data-theme','dark');}}catch(e){}
 
 /* ---------- progress ---------- */
 let PROG={lessons:0,streak:0,lastDay:'',best:0};
@@ -480,25 +488,25 @@ function renderProg(){
   document.getElementById('statStreak').textContent=PROG.streak;
   document.getElementById('statBest').textContent=PROG.best?PROG.best+'/10':'—';
 }
-function resetProgress(){if(!confirm('متأكد إنك عايز تصفّر تقدّمك؟'))return;PROG={lessons:0,streak:0,lastDay:'',best:0};saveProg();}
+function resetProgress(){if(!confirm(t('Are you sure you want to reset your progress?','متأكد إنك عايز تصفّر تقدّمك؟')))return;PROG={lessons:0,streak:0,lastDay:'',best:0};saveProg();}
 function completeLesson(){
   const today=new Date().toDateString();
-  if(PROG.lastDay===today){alert('انت خلصت درس النهاردة خلاص — تعالى بكرة لدرس جديد.');return;}
+  if(PROG.lastDay===today){alert(t("You already finished today's lesson — come back tomorrow for a new lesson.",'انت خلصت درس النهاردة خلاص — تعالى بكرة لدرس جديد.'));return;}
   const y=new Date(Date.now()-864e5).toDateString();
   PROG.streak=(PROG.lastDay===y)?PROG.streak+1:1;
   PROG.lastDay=today;PROG.lessons++;saveProg();
-  alert('ممتاز! ✔️ درس النهاردة اتسجّل. أيامك المتتالية: '+PROG.streak);
+  alert(t('Great! ✔️ Today\'s lesson is saved. Day streak: ','ممتاز! ✔️ درس النهاردة اتسجّل. أيامك المتتالية: ')+PROG.streak);
 }
 
 /* ---------- speech ---------- */
 function speak(text){
-  if(!('speechSynthesis' in window)){alert('متصفحك أو جهازك مش بيدعم النطق الصوتي — اقرأ النطق المكتوب بحروف عربية وكرره بصوت عالي.');return;}
+  if(!('speechSynthesis' in window)){alert(t('Your browser or device does not support speech — read the Arabic-letter pronunciation and repeat it out loud.','متصفحك أو جهازك مش بيدعم النطق الصوتي — اقرأ النطق المكتوب بحروف عربية وكرره بصوت عالي.'));return;}
   try{
     window.speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);
     u.lang='en-US';u.rate=0.85;
     window.speechSynthesis.speak(u);
-  }catch(e){alert('النطق مش شغال على جهازك دلوقتي — استخدم النطق المكتوب بحروف عربية.');}
+  }catch(e){alert(t('Speech is not working on your device right now — use the Arabic-letter pronunciation.','النطق مش شغال على جهازك دلوقتي — استخدم النطق المكتوب بحروف عربية.'));}
 }
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function jq(s){return JSON.stringify(s).replace(/&/g,'&amp;').replace(/'/g,'&#39;');}
@@ -1371,29 +1379,131 @@ const WORK={
 ],
 };
 
-/* ---------- language: English default, Arabic on switch ---------- */
-let LANG='en';
-function t(en,ar){return LANG==='en'?en:ar;}
-function applyI18n(){
-  const dict=LANG==='en'?I18N:I18N_R;
+/* ---------- language: English default, 7 languages, shared key amr-lang-v1 ----------
+   Pattern: portal ~/workspace/apps/index.html (LANGS, LANG_NAMES, applyLang,
+   lang-menu open/close/toggle/select, 44px items, aria-checked, saved-lang
+   read on load). The static HTML of this file is authored in Arabic;
+   applyLang() normalizes displayed text back to English, then translates
+   English to the target language — EN is the pivot, like the portal's
+   t(lang,key) EN→AR fallback. Long-form bodies (section leads, tips) are
+   EN+AR only and fall back to English for FR/IT/ES/DE/TR (see I18N7 notes).
+   Learning content (words, sentences, grammar) always stays English, with
+   Arabic meanings/pronunciation shown only when Arabic is active. */
+const LANGS=['ar','en','fr','it','es','de','tr'];
+const LANG_NAMES={ar:'العربية',en:'English',fr:'Français',it:'Italiano',es:'Español',de:'Deutsch',tr:'Türkçe'};
+let LANG='ar'; /* displayed-text state at load: the static HTML is Arabic */
+function t(en,ar){
+  if(LANG==='ar')return ar;
+  if(LANG==='en')return en;
+  if(I18N7[LANG]&&I18N7[LANG][en]!=null)return I18N7[LANG][en];
+  if(T7[LANG]&&T7[LANG][en]!=null)return T7[LANG][en];
+  return en;
+}
+function topicLabel(k){
+  if(LANG==='ar')return k;
+  const e=TOPIC[k];if(!e)return k;
+  return (LANG!=='en'&&e[LANG])?e[LANG]:e.en;
+}
+function pass(dict){
+  if(!dict)return;
   const keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      const p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
+      const tag=p.tagName;
+      if(tag==='SCRIPT'||tag==='STYLE'||tag==='NOSCRIPT')return NodeFilter.FILTER_REJECT;
+      if(p.closest('#langMenu')||p.closest('#langBtn'))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-  nodes.forEach(n=>{
+  nodes.forEach(function(n){
     let v=n.nodeValue;
-    keys.forEach(k=>{if(v.includes(k))v=v.split(k).join(dict[k]);});
+    for(let i=0;i<keys.length;i++){const k=keys[i];if(v.indexOf(k)>=0)v=v.split(k).join(dict[k]);}
     n.nodeValue=v;
   });
-  document.querySelectorAll('input[placeholder]').forEach(inp=>{
-    if(inp.id==='refSearch')inp.placeholder=LANG==='en'?'Example: thank — or: شكراً':'مثال: شكراً — أو: thank';
+}
+function applyLang(newLang){
+  if(LANGS.indexOf(newLang)<0)newLang='en';
+  const old=LANG;
+  if(old==='ar')pass(I18N);
+  else if(old!=='en'&&I18N7_R[old])pass(I18N7_R[old]);
+  if(newLang==='ar')pass(I18N_R);
+  else if(newLang!=='en')pass(I18N7[newLang]);
+  LANG=newLang;
+  root.setAttribute('lang',LANG);
+  root.setAttribute('dir',LANG==='ar'?'rtl':'ltr');
+  document.title=TITLES[LANG]||TITLES.en;
+  const md=document.querySelector('meta[name="description"]');
+  if(md)md.setAttribute('content',META_DESC[LANG]||META_DESC.en);
+  const ll=document.getElementById('langLabel');if(ll)ll.textContent=LANG_NAMES[LANG]||LANG;
+  updateLangMenu();
+  const xn=document.querySelector('.amui-xnav');if(xn)xn.setAttribute('aria-label',t("Amr Mahdey's sites",'مواقع عمرو مهدي'));
+  const st=document.querySelector('.amr-stats-section');if(st)st.setAttribute('aria-label',t('Statistics','الإحصائيات'));
+  updateThemeBtn();
+  const rs=document.getElementById('refSearch');
+  if(rs)rs.placeholder=LANG==='ar'?'مثال: شكراً — أو: thank':'Example: thank — or: شكراً';
+  renderProg();renderZero();renderWords();renderSentences();renderGrammar();renderIrregular();renderWork();renderDaily();renderSpeak();
+  try{localStorage.setItem('amr-lang-v1',LANG);}catch(e){}
+  try{localStorage.removeItem('eng-lang');}catch(e){}
+  try{if(window.amrStatsRender)window.amrStatsRender();}catch(e){}
+}
+function updateThemeBtn(){
+  const b=document.getElementById('themeBtn');if(!b)return;
+  const dark=root.getAttribute('data-theme')==='dark';
+  b.textContent=dark?t('☀️ Light','☀️ نهاري'):t('🌙 Dark','🌙 ليلي');
+}
+/* --- language menu (portal ROUND22-LANG-MENU v1 pattern) --- */
+function langMenuItems(){return Array.prototype.slice.call(document.querySelectorAll('#langMenu [role="menuitemradio"]'));}
+function updateLangMenu(){
+  const m=document.getElementById('langMenu');if(!m)return;
+  langMenuItems().forEach(function(it){
+    const on=it.getAttribute('data-lang')===LANG;
+    it.setAttribute('aria-checked',on?'true':'false');
+    if(on)it.classList.add('on');else it.classList.remove('on');
   });
 }
+function openLangMenu(){
+  const m=document.getElementById('langMenu'),b=document.getElementById('langBtn');
+  if(!m||!b)return;
+  m.hidden=false;b.setAttribute('aria-expanded','true');updateLangMenu();
+  const r=m.getBoundingClientRect();
+  const vw=(window.visualViewport&&window.visualViewport.width)||window.innerWidth||document.documentElement.clientWidth;
+  let dx=0;
+  if(r.right>vw-8)dx=(vw-8)-r.right;
+  if(r.left+dx<8)dx=8-r.left;
+  m.style.transform=dx?('translateX('+dx+'px)'):'';
+  const cur=m.querySelector('.on')||langMenuItems()[0];
+  if(cur)cur.focus();
+}
+function closeLangMenu(refocus){
+  const m=document.getElementById('langMenu'),b=document.getElementById('langBtn');
+  if(!m||!b||m.hidden)return;
+  m.hidden=true;b.setAttribute('aria-expanded','false');m.style.transform='';
+  if(refocus)b.focus();
+}
+function toggleLangMenu(ev){if(ev)ev.stopPropagation();const m=document.getElementById('langMenu');if(!m)return;if(m.hidden)openLangMenu();else closeLangMenu(false);}
+function selectLangMenu(l){applyLang(l);closeLangMenu(false);}
+document.addEventListener('click',function(ev){const w=(ev.target&&ev.target.closest)?ev.target.closest('.lang-wrap'):null;if(!w)closeLangMenu(false);});
+document.addEventListener('keydown',function(ev){
+  const m=document.getElementById('langMenu');if(!m||m.hidden)return;
+  if(ev.key==='Escape'){ev.preventDefault();closeLangMenu(true);return;}
+  if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
+    ev.preventDefault();
+    const items=langMenuItems();if(!items.length)return;
+    let idx=items.indexOf(document.activeElement);
+    if(idx<0)idx=(ev.key==='ArrowDown')?-1:0;
+    const next=(ev.key==='ArrowDown')?(idx+1)%items.length:(idx-1+items.length)%items.length;
+    items[next].focus();
+  }
+});
 const I18N={
 "الإنجليزية مع عمرو":"English with Amr",
 "من الصفر":"From Zero","الكلمات":"Words","الجمل":"Sentences","القواعد":"Grammar","إنجليزي الشغل":"Work English","تدرّب":"Practice","مرجعي":"My Reference",
 "🌙 ليلي":"🌙 Dark",
+"☀️ نهاري":"☀️ Light",
 "تعلّم":"Learn","الإنجليزية من الصفر":"English from Zero","— بالعربي، خطوة خطوة":"— step by step",
-"موقع مجاني بالكامل، من غير تسجيل ومن غير فلوس. معمول للي ميعرفش أي حاجة في الإنجليزي خالص: هتبدأ من الحروف، وتوصل إنك تتكلم جمل كاملة في الشغل والحياة — وكل حاجة هنا مرجع ترجع له في أي وقت. الموقع بالإنجليزي افتراضياً، وزر «عربي» فوق بيقلب كل حاجة للعربي.":"A completely free website, no sign-up, no fees. Made for people who know nothing about English: you start from the alphabet and reach full sentences for work and life — and everything here is a reference you can return to anytime. The site is in English by default, and the «عربي» button above switches everything to Arabic.",
+"موقع مجاني بالكامل، من غير تسجيل ومن غير فلوس. معمول للي ميعرفش أي حاجة في الإنجليزي خالص: هتبدأ من الحروف، وتوصل إنك تتكلم جمل كاملة في الشغل والحياة — وكل حاجة هنا مرجع ترجع له في أي وقت. الموقع بالإنجليزي افتراضياً، وقائمة اللغة فوق تتيح لك التبديل إلى العربية أو أي لغة أخرى.":"A completely free website, no sign-up, no fees. Made for people who know nothing about English: you start from the alphabet and reach full sentences for work and life — and everything here is a reference you can return to anytime. The site is in English by default, and the language menu above lets you switch to Arabic or any other language.",
 "ابدأ من الصفر ←":"Start from Zero →","تدرّب اليوم":"Practice Today",
 "كلمة مهمة بمعناها وجملة عليها":"important words with meaning and example","جملة كاملة من الحياة اليومية":"full everyday sentences","جملة دعم فني ومقابلات شغل":"IT support and job interview sentences","جمل كل يوم — درس يومي قصير":"sentences a day — a short daily lesson",
 "📊 تقدّمي":"📊 My Progress","تقدمك بيتحفظ على جهازك لوحده، وبيفضل حتى لو قفلت الموقع ورجعت.":"Your progress is saved on your device, and stays even if you close the site and come back.",
@@ -1437,25 +1547,627 @@ const I18N={
 "تعلم CCNA":"Learn CCNA","البحث عن شغل":"Find a Job","شؤون الموظفين":"HR & Personnel","أدوات مجانية":"Free Tools","الملف الشخصي":"My Profile","متجر التطبيقات":"Apps Store","تعلم الإنجليزية":"Learn English","بوابة التطبيقات":"Apps Portal"
 };
 const I18N_R={};Object.keys(I18N).forEach(k=>{I18N_R[I18N[k]]=k;});
-function toggleLang(){
-  LANG=LANG==='en'?'ar':'en';
-  root.setAttribute('lang',LANG);
-  root.setAttribute('dir',LANG==='ar'?'rtl':'ltr');
-  document.getElementById('langBtn').textContent=LANG==='en'?'عربي':'English';
-  document.getElementById('themeBtn').textContent=LANG==='en'?'🌙 Dark':'🌙 ليلي';
-  applyI18n();
-  renderZero();renderWords();renderSentences();renderGrammar();renderIrregular();renderWork();renderDaily();renderSpeak();
-  try{localStorage.setItem('eng-lang',LANG)}catch(e){}
-  try{if(window.amrStatsRender)window.amrStatsRender();}catch(e){}
+/* ---------- 7-language dictionaries (English pivot) ----------
+   I18N7: UI chrome keyed by the ENGLISH string (the I18N value). Every
+   I18N entry is translated in FR/IT/ES/DE/TR EXCEPT these 13 long-form
+   bodies, which stay English for those languages (EN+AR complete):
+   hero paragraph; progress lead; alphabet tip; number-rule note (3 parts);
+   words / sentences / grammar / work / practice leads; speech note;
+   reference lead. A key missing here falls back to English (portal rule).
+   Short keys that also appear inside a translated longer string are safe:
+   keys are applied longest-first, and the two translated long strings that
+   contain short keys (level-zero lead, footer line) are translated too. */
+const I18N7={
+fr:{
+"English with Amr":"L'anglais avec Amr",
+"From Zero":"À partir de zéro",
+"Words":"Mots",
+"Sentences":"Phrases",
+"Grammar":"Grammaire",
+"Work English":"Anglais du travail",
+"Practice":"Pratique",
+"My Reference":"Ma référence",
+"🌙 Dark":"🌙 Sombre",
+"☀️ Light":"☀️ Clair",
+"Learn":"Apprendre",
+"English from Zero":"L'anglais à partir de zéro",
+"— step by step":"— étape par étape",
+"Start from Zero →":"Commencer à zéro →",
+"Practice Today":"Pratiquer aujourd'hui",
+"important words with meaning and example":"mots importants avec leur sens et un exemple",
+"full everyday sentences":"phrases complètes du quotidien",
+"IT support and job interview sentences":"phrases de support informatique et d'entretien d'embauche",
+"sentences a day — a short daily lesson":"phrases par jour — une courte leçon quotidienne",
+"📊 My Progress":"📊 Mes progrès",
+"Lessons completed:":"Leçons terminées :",
+"Day streak:":"Jours d'affilée :",
+"Best quiz score:":"Meilleur score au quiz :",
+"Reset my progress":"Réinitialiser mes progrès",
+"🅰️ Level Zero — From Absolute Zero":"🅰️ Niveau zéro — À partir de zéro absolu",
+"If you know nothing, start here. Learn the letters first, then numbers and days, then your first sentences.":"Si vous ne savez rien, commencez ici. Apprenez d'abord les lettres, puis les chiffres et les jours, puis vos premières phrases.",
+"The Alphabet — 26 Letters":"L'alphabet — 26 lettres",
+"Numbers — From 0 to 100":"Les chiffres — de 0 à 100",
+"Days of the Week and Months":"Jours de la semaine et mois",
+"Days of the Week":"Jours de la semaine",
+"Months of the Year":"Mois de l'année",
+"Greetings and Introducing Yourself — Your First Sentences":"Salutations et présentation — Vos premières phrases",
+"📖 Word Bank — 321 Important Words":"📖 Banque de mots — 321 mots importants",
+"💬 Full Sentences — 210 Everyday Sentences":"💬 Phrases complètes — 210 phrases du quotidien",
+"📏 Grammar — From Zero, Simply":"📏 Grammaire — À partir de zéro, simplement",
+"💼 Work and IT Support English — 110 Sentences":"💼 Anglais du travail et du support informatique — 110 phrases",
+"✏️ Practice Every Day":"✏️ Pratiquez chaque jour",
+"📅 Today's Lesson — 10 Sentences":"📅 Leçon du jour — 10 phrases",
+"A new lesson every day from the site's sentences, in order.":"Une nouvelle leçon chaque jour, tirée des phrases du site, dans l'ordre.",
+"Show Today's Lesson":"Voir la leçon du jour",
+"✔️ Lesson Done":"✔️ Leçon terminée",
+"🧠 Vocabulary Quiz":"🧠 Quiz de vocabulaire",
+"10 questions: choose the correct meaning of the word.":"10 questions : choisissez le sens correct du mot.",
+"Start the Quiz":"Commencer le quiz",
+"🔤 Sentence Quiz — Pick the Translation":"🔤 Quiz de phrases — Choisissez la traduction",
+"10 questions: choose the correct translation of the sentence.":"10 questions : choisissez la traduction correcte de la phrase.",
+"🔊 Listen and Repeat":"🔊 Écouter et répéter",
+"Press the speaker, listen to the sentence, then say it out loud 3 times.":"Appuyez sur le haut-parleur, écoutez la phrase, puis dites-la à voix haute 3 fois.",
+"New Sentence":"Nouvelle phrase",
+"📋 Review Screen — Last Quiz":"📋 Écran de révision — Dernier quiz",
+"🔍 My Reference — Search Everything":"🔍 Ma référence — Tout rechercher",
+"Search (Arabic or English)":"Rechercher (arabe ou anglais)",
+"🔗 Continue From Here":"🔗 Continuer par ici",
+"Learn CCNA":"Apprendre le CCNA",
+"After English, continue learning networks in Arabic.":"Après l'anglais, continuez à apprendre les réseaux en arabe.",
+"Open the CCNA Site →":"Ouvrir le site CCNA →",
+"CV Builder":"Créateur de CV",
+"Build a correct English CV after you learn.":"Créez un CV en anglais correct après avoir appris.",
+"Open the CV Builder →":"Ouvrir le créateur de CV →",
+"Main Portal":"Portail principal",
+"All apps and sites in one place.":"Toutes les applications et tous les sites au même endroit.",
+"Open the Portal →":"Ouvrir le portail →",
+"Learn English from Zero — a free website that runs in the browser, no server, no subscription.":"Apprendre l'anglais à partir de zéro — un site gratuit qui fonctionne dans le navigateur, sans serveur ni abonnement.",
+"Tens":"Dizaines",
+"0–20":"0–20",
+"grammar rules with examples":"règles de grammaire avec exemples",
+"• Apps":"• Applications",
+"Find a Job":"Trouver un emploi",
+"HR & Personnel":"RH et personnel",
+"Free Tools":"Outils gratuits",
+"My Profile":"Mon profil",
+"Apps Store":"Boutique d'applications",
+"Learn English":"Apprendre l'anglais",
+"Apps Portal":"Portail des applications"
+},
+it:{
+"English with Amr":"L'inglese con Amr",
+"From Zero":"Da zero",
+"Words":"Parole",
+"Sentences":"Frasi",
+"Grammar":"Grammatica",
+"Work English":"Inglese per il lavoro",
+"Practice":"Pratica",
+"My Reference":"Il mio riferimento",
+"🌙 Dark":"🌙 Scuro",
+"☀️ Light":"☀️ Chiaro",
+"Learn":"Impara",
+"English from Zero":"Inglese da zero",
+"— step by step":"— passo dopo passo",
+"Start from Zero →":"Inizia da zero →",
+"Practice Today":"Esercitati oggi",
+"important words with meaning and example":"parole importanti con significato ed esempio",
+"full everyday sentences":"frasi complete di tutti i giorni",
+"IT support and job interview sentences":"frasi di supporto IT e colloqui di lavoro",
+"sentences a day — a short daily lesson":"frasi al giorno — una breve lezione quotidiana",
+"📊 My Progress":"📊 I miei progressi",
+"Lessons completed:":"Lezioni completate:",
+"Day streak:":"Giorni consecutivi:",
+"Best quiz score:":"Miglior punteggio nei quiz:",
+"Reset my progress":"Azzera i miei progressi",
+"🅰️ Level Zero — From Absolute Zero":"🅰️ Livello zero — Da zero assoluto",
+"If you know nothing, start here. Learn the letters first, then numbers and days, then your first sentences.":"Se non sai niente, inizia da qui. Impara prima le lettere, poi i numeri e i giorni, poi le tue prime frasi.",
+"The Alphabet — 26 Letters":"L'alfabeto — 26 lettere",
+"Numbers — From 0 to 100":"I numeri — da 0 a 100",
+"Days of the Week and Months":"Giorni della settimana e mesi",
+"Days of the Week":"Giorni della settimana",
+"Months of the Year":"Mesi dell'anno",
+"Greetings and Introducing Yourself — Your First Sentences":"Saluti e presentazioni — Le tue prime frasi",
+"📖 Word Bank — 321 Important Words":"📖 Banca delle parole — 321 parole importanti",
+"💬 Full Sentences — 210 Everyday Sentences":"💬 Frasi complete — 210 frasi di tutti i giorni",
+"📏 Grammar — From Zero, Simply":"📏 Grammatica — Da zero, semplicemente",
+"💼 Work and IT Support English — 110 Sentences":"💼 Inglese per il lavoro e il supporto IT — 110 frasi",
+"✏️ Practice Every Day":"✏️ Esercitati ogni giorno",
+"📅 Today's Lesson — 10 Sentences":"📅 Lezione di oggi — 10 frasi",
+"A new lesson every day from the site's sentences, in order.":"Una nuova lezione ogni giorno con le frasi del sito, in ordine.",
+"Show Today's Lesson":"Mostra la lezione di oggi",
+"✔️ Lesson Done":"✔️ Lezione completata",
+"🧠 Vocabulary Quiz":"🧠 Quiz di vocaboli",
+"10 questions: choose the correct meaning of the word.":"10 domande: scegli il significato corretto della parola.",
+"Start the Quiz":"Inizia il quiz",
+"🔤 Sentence Quiz — Pick the Translation":"🔤 Quiz di frasi — Scegli la traduzione",
+"10 questions: choose the correct translation of the sentence.":"10 domande: scegli la traduzione corretta della frase.",
+"🔊 Listen and Repeat":"🔊 Ascolta e ripeti",
+"Press the speaker, listen to the sentence, then say it out loud 3 times.":"Premi l'altoparlante, ascolta la frase, poi dilla ad alta voce 3 volte.",
+"New Sentence":"Nuova frase",
+"📋 Review Screen — Last Quiz":"📋 Schermata di ripasso — Ultimo quiz",
+"🔍 My Reference — Search Everything":"🔍 Il mio riferimento — Cerca in tutto",
+"Search (Arabic or English)":"Cerca (arabo o inglese)",
+"🔗 Continue From Here":"🔗 Continua da qui",
+"Learn CCNA":"Impara CCNA",
+"After English, continue learning networks in Arabic.":"Dopo l'inglese, continua a studiare le reti in arabo.",
+"Open the CCNA Site →":"Apri il sito CCNA →",
+"CV Builder":"Creatore di CV",
+"Build a correct English CV after you learn.":"Crea un CV in inglese corretto dopo aver imparato.",
+"Open the CV Builder →":"Apri il creatore di CV →",
+"Main Portal":"Portale principale",
+"All apps and sites in one place.":"Tutte le app e i siti in un unico posto.",
+"Open the Portal →":"Apri il portale →",
+"Learn English from Zero — a free website that runs in the browser, no server, no subscription.":"Imparare l'inglese da zero — un sito gratuito che funziona nel browser, senza server né abbonamento.",
+"Tens":"Decine",
+"0–20":"0–20",
+"grammar rules with examples":"regole di grammatica con esempi",
+"• Apps":"• App",
+"Find a Job":"Trova lavoro",
+"HR & Personnel":"HR e personale",
+"Free Tools":"Strumenti gratuiti",
+"My Profile":"Il mio profilo",
+"Apps Store":"Store delle app",
+"Learn English":"Impara l'inglese",
+"Apps Portal":"Portale delle app"
+},
+es:{
+"English with Amr":"Inglés con Amr",
+"From Zero":"Desde cero",
+"Words":"Palabras",
+"Sentences":"Frases",
+"Grammar":"Gramática",
+"Work English":"Inglés para el trabajo",
+"Practice":"Práctica",
+"My Reference":"Mi referencia",
+"🌙 Dark":"🌙 Oscuro",
+"☀️ Light":"☀️ Claro",
+"Learn":"Aprender",
+"English from Zero":"Inglés desde cero",
+"— step by step":"— paso a paso",
+"Start from Zero →":"Empieza desde cero →",
+"Practice Today":"Practica hoy",
+"important words with meaning and example":"palabras importantes con su significado y un ejemplo",
+"full everyday sentences":"frases completas de la vida diaria",
+"IT support and job interview sentences":"frases de soporte técnico y entrevistas de trabajo",
+"sentences a day — a short daily lesson":"frases al día — una lección diaria corta",
+"📊 My Progress":"📊 Mi progreso",
+"Lessons completed:":"Lecciones completadas:",
+"Day streak:":"Racha de días:",
+"Best quiz score:":"Mejor puntuación en los cuestionarios:",
+"Reset my progress":"Restablecer mi progreso",
+"🅰️ Level Zero — From Absolute Zero":"🅰️ Nivel cero — Desde cero absoluto",
+"If you know nothing, start here. Learn the letters first, then numbers and days, then your first sentences.":"Si no sabes nada, empieza aquí. Aprende primero las letras, luego los números y los días, y después tus primeras frases.",
+"The Alphabet — 26 Letters":"El alfabeto — 26 letras",
+"Numbers — From 0 to 100":"Los números — del 0 al 100",
+"Days of the Week and Months":"Días de la semana y meses",
+"Days of the Week":"Días de la semana",
+"Months of the Year":"Meses del año",
+"Greetings and Introducing Yourself — Your First Sentences":"Saludos y presentación — Tus primeras frases",
+"📖 Word Bank — 321 Important Words":"📖 Banco de palabras — 321 palabras importantes",
+"💬 Full Sentences — 210 Everyday Sentences":"💬 Frases completas — 210 frases de la vida diaria",
+"📏 Grammar — From Zero, Simply":"📏 Gramática — Desde cero, de forma sencilla",
+"💼 Work and IT Support English — 110 Sentences":"💼 Inglés para el trabajo y el soporte técnico — 110 frases",
+"✏️ Practice Every Day":"✏️ Practica cada día",
+"📅 Today's Lesson — 10 Sentences":"📅 Lección de hoy — 10 frases",
+"A new lesson every day from the site's sentences, in order.":"Una lección nueva cada día con las frases del sitio, en orden.",
+"Show Today's Lesson":"Ver la lección de hoy",
+"✔️ Lesson Done":"✔️ Lección terminada",
+"🧠 Vocabulary Quiz":"🧠 Cuestionario de vocabulario",
+"10 questions: choose the correct meaning of the word.":"10 preguntas: elige el significado correcto de la palabra.",
+"Start the Quiz":"Empezar el cuestionario",
+"🔤 Sentence Quiz — Pick the Translation":"🔤 Cuestionario de frases — Elige la traducción",
+"10 questions: choose the correct translation of the sentence.":"10 preguntas: elige la traducción correcta de la frase.",
+"🔊 Listen and Repeat":"🔊 Escucha y repite",
+"Press the speaker, listen to the sentence, then say it out loud 3 times.":"Pulsa el altavoz, escucha la frase y luego dila en voz alta 3 veces.",
+"New Sentence":"Frase nueva",
+"📋 Review Screen — Last Quiz":"📋 Pantalla de revisión — Último cuestionario",
+"🔍 My Reference — Search Everything":"🔍 Mi referencia — Busca en todo",
+"Search (Arabic or English)":"Buscar (árabe o inglés)",
+"🔗 Continue From Here":"🔗 Continúa desde aquí",
+"Learn CCNA":"Aprender CCNA",
+"After English, continue learning networks in Arabic.":"Después del inglés, sigue aprendiendo redes en árabe.",
+"Open the CCNA Site →":"Abrir el sitio de CCNA →",
+"CV Builder":"Creador de CV",
+"Build a correct English CV after you learn.":"Crea un CV en inglés correcto después de aprender.",
+"Open the CV Builder →":"Abrir el creador de CV →",
+"Main Portal":"Portal principal",
+"All apps and sites in one place.":"Todas las aplicaciones y sitios en un solo lugar.",
+"Open the Portal →":"Abrir el portal →",
+"Learn English from Zero — a free website that runs in the browser, no server, no subscription.":"Aprender inglés desde cero — un sitio gratuito que funciona en el navegador, sin servidor ni suscripción.",
+"Tens":"Decenas",
+"0–20":"0–20",
+"grammar rules with examples":"reglas de gramática con ejemplos",
+"• Apps":"• Aplicaciones",
+"Find a Job":"Buscar trabajo",
+"HR & Personnel":"RR. HH. y personal",
+"Free Tools":"Herramientas gratuitas",
+"My Profile":"Mi perfil",
+"Apps Store":"Tienda de aplicaciones",
+"Learn English":"Aprender inglés",
+"Apps Portal":"Portal de aplicaciones"
+},
+de:{
+"English with Amr":"Englisch mit Amr",
+"From Zero":"Von Grund auf",
+"Words":"Wörter",
+"Sentences":"Sätze",
+"Grammar":"Grammatik",
+"Work English":"Englisch für die Arbeit",
+"Practice":"Üben",
+"My Reference":"Meine Referenz",
+"🌙 Dark":"🌙 Dunkel",
+"☀️ Light":"☀️ Hell",
+"Learn":"Lernen",
+"English from Zero":"Englisch von Grund auf",
+"— step by step":"— Schritt für Schritt",
+"Start from Zero →":"Von vorne beginnen →",
+"Practice Today":"Heute üben",
+"important words with meaning and example":"wichtige Wörter mit Bedeutung und Beispiel",
+"full everyday sentences":"vollständige Sätze aus dem Alltag",
+"IT support and job interview sentences":"Sätze für IT-Support und Vorstellungsgespräche",
+"sentences a day — a short daily lesson":"Sätze am Tag — eine kurze tägliche Lektion",
+"📊 My Progress":"📊 Mein Fortschritt",
+"Lessons completed:":"Abgeschlossene Lektionen:",
+"Day streak:":"Tage in Folge:",
+"Best quiz score:":"Bestes Quiz-Ergebnis:",
+"Reset my progress":"Meinen Fortschritt zurücksetzen",
+"🅰️ Level Zero — From Absolute Zero":"🅰️ Stufe null — Von ganz vorne",
+"If you know nothing, start here. Learn the letters first, then numbers and days, then your first sentences.":"Wenn du gar nichts weißt, fang hier an. Lerne zuerst die Buchstaben, dann die Zahlen und Tage, dann deine ersten Sätze.",
+"The Alphabet — 26 Letters":"Das Alphabet — 26 Buchstaben",
+"Numbers — From 0 to 100":"Zahlen — von 0 bis 100",
+"Days of the Week and Months":"Wochentage und Monate",
+"Days of the Week":"Wochentage",
+"Months of the Year":"Monate des Jahres",
+"Greetings and Introducing Yourself — Your First Sentences":"Begrüßung und Vorstellung — Deine ersten Sätze",
+"📖 Word Bank — 321 Important Words":"📖 Wortschatz — 321 wichtige Wörter",
+"💬 Full Sentences — 210 Everyday Sentences":"💬 Vollständige Sätze — 210 Sätze aus dem Alltag",
+"📏 Grammar — From Zero, Simply":"📏 Grammatik — Von Grund auf, einfach erklärt",
+"💼 Work and IT Support English — 110 Sentences":"💼 Englisch für Arbeit und IT-Support — 110 Sätze",
+"✏️ Practice Every Day":"✏️ Jeden Tag üben",
+"📅 Today's Lesson — 10 Sentences":"📅 Heutige Lektion — 10 Sätze",
+"A new lesson every day from the site's sentences, in order.":"Jeden Tag eine neue Lektion mit den Sätzen der Website, der Reihe nach.",
+"Show Today's Lesson":"Heutige Lektion anzeigen",
+"✔️ Lesson Done":"✔️ Lektion geschafft",
+"🧠 Vocabulary Quiz":"🧠 Vokabel-Quiz",
+"10 questions: choose the correct meaning of the word.":"10 Fragen: Wähle die richtige Bedeutung des Wortes.",
+"Start the Quiz":"Quiz starten",
+"🔤 Sentence Quiz — Pick the Translation":"🔤 Satz-Quiz — Wähle die Übersetzung",
+"10 questions: choose the correct translation of the sentence.":"10 Fragen: Wähle die richtige Übersetzung des Satzes.",
+"🔊 Listen and Repeat":"🔊 Hören und nachsprechen",
+"Press the speaker, listen to the sentence, then say it out loud 3 times.":"Tippe auf den Lautsprecher, höre den Satz und sprich ihn dann 3-mal laut nach.",
+"New Sentence":"Neuer Satz",
+"📋 Review Screen — Last Quiz":"📋 Wiederholung — Letztes Quiz",
+"🔍 My Reference — Search Everything":"🔍 Meine Referenz — Alles durchsuchen",
+"Search (Arabic or English)":"Suchen (Arabisch oder Englisch)",
+"🔗 Continue From Here":"🔗 Hier weitermachen",
+"Learn CCNA":"CCNA lernen",
+"After English, continue learning networks in Arabic.":"Nach Englisch lernst du Netzwerke auf Arabisch weiter.",
+"Open the CCNA Site →":"CCNA-Website öffnen →",
+"CV Builder":"Lebenslauf-Generator",
+"Build a correct English CV after you learn.":"Erstelle nach dem Lernen einen korrekten englischen Lebenslauf.",
+"Open the CV Builder →":"Lebenslauf-Generator öffnen →",
+"Main Portal":"Hauptportal",
+"All apps and sites in one place.":"Alle Apps und Websites an einem Ort.",
+"Open the Portal →":"Portal öffnen →",
+"Learn English from Zero — a free website that runs in the browser, no server, no subscription.":"Englisch von Grund auf lernen — eine kostenlose Website, die im Browser läuft, ohne Server und ohne Abo.",
+"Tens":"Zehner",
+"0–20":"0–20",
+"grammar rules with examples":"Grammatikregeln mit Beispielen",
+"• Apps":"• Apps",
+"Find a Job":"Job finden",
+"HR & Personnel":"Personalwesen",
+"Free Tools":"Kostenlose Tools",
+"My Profile":"Mein Profil",
+"Apps Store":"App-Store",
+"Learn English":"Englisch lernen",
+"Apps Portal":"Apps-Portal"
+},
+tr:{
+"English with Amr":"Amr ile İngilizce",
+"From Zero":"Sıfırdan",
+"Words":"Kelimeler",
+"Sentences":"Cümleler",
+"Grammar":"Dilbilgisi",
+"Work English":"İş İngilizcesi",
+"Practice":"Alıştırma",
+"My Reference":"Kaynağım",
+"🌙 Dark":"🌙 Koyu",
+"☀️ Light":"☀️ Açık",
+"Learn":"Öğren",
+"English from Zero":"Sıfırdan İngilizce",
+"— step by step":"— adım adım",
+"Start from Zero →":"Sıfırdan başla →",
+"Practice Today":"Bugün alıştırma yap",
+"important words with meaning and example":"anlamı ve örneğiyle önemli kelimeler",
+"full everyday sentences":"günlük hayattan tam cümleler",
+"IT support and job interview sentences":"BT destek ve iş görüşmesi cümleleri",
+"sentences a day — a short daily lesson":"günde cümle — kısa bir günlük ders",
+"📊 My Progress":"📊 İlerlemem",
+"Lessons completed:":"Tamamlanan dersler:",
+"Day streak:":"Gün serisi:",
+"Best quiz score:":"En iyi quiz puanı:",
+"Reset my progress":"İlerlememi sıfırla",
+"🅰️ Level Zero — From Absolute Zero":"🅰️ Sıfır Seviyesi — Tamamen Sıfırdan",
+"If you know nothing, start here. Learn the letters first, then numbers and days, then your first sentences.":"Hiçbir şey bilmiyorsan buradan başla. Önce harfleri öğren, sonra sayıları ve günleri, ardından ilk cümlelerini.",
+"The Alphabet — 26 Letters":"Alfabe — 26 Harf",
+"Numbers — From 0 to 100":"Sayılar — 0'dan 100'e",
+"Days of the Week and Months":"Haftanın Günleri ve Aylar",
+"Days of the Week":"Haftanın Günleri",
+"Months of the Year":"Yılın Ayları",
+"Greetings and Introducing Yourself — Your First Sentences":"Selamlaşma ve Tanışma — İlk Cümlelerin",
+"📖 Word Bank — 321 Important Words":"📖 Kelime Bankası — 321 Önemli Kelime",
+"💬 Full Sentences — 210 Everyday Sentences":"💬 Tam Cümleler — 210 Günlük Cümle",
+"📏 Grammar — From Zero, Simply":"📏 Dilbilgisi — Sıfırdan, Basitçe",
+"💼 Work and IT Support English — 110 Sentences":"💼 İş ve BT Destek İngilizcesi — 110 Cümle",
+"✏️ Practice Every Day":"✏️ Her Gün Alıştırma",
+"📅 Today's Lesson — 10 Sentences":"📅 Bugünün Dersi — 10 Cümle",
+"A new lesson every day from the site's sentences, in order.":"Sitedeki cümlelerden sırayla her gün yeni bir ders.",
+"Show Today's Lesson":"Bugünün Dersini Göster",
+"✔️ Lesson Done":"✔️ Ders Bitti",
+"🧠 Vocabulary Quiz":"🧠 Kelime Quizi",
+"10 questions: choose the correct meaning of the word.":"10 soru: kelimenin doğru anlamını seç.",
+"Start the Quiz":"Quize Başla",
+"🔤 Sentence Quiz — Pick the Translation":"🔤 Cümle Quizi — Çeviriyi Seç",
+"10 questions: choose the correct translation of the sentence.":"10 soru: cümlenin doğru çevirisini seç.",
+"🔊 Listen and Repeat":"🔊 Dinle ve Tekrarla",
+"Press the speaker, listen to the sentence, then say it out loud 3 times.":"Hoparlöre bas, cümleyi dinle, sonra 3 kez yüksek sesle söyle.",
+"New Sentence":"Yeni Cümle",
+"📋 Review Screen — Last Quiz":"📋 Tekrar Ekranı — Son Quiz",
+"🔍 My Reference — Search Everything":"🔍 Kaynağım — Her Şeyi Ara",
+"Search (Arabic or English)":"Ara (Arapça veya İngilizce)",
+"🔗 Continue From Here":"🔗 Buradan Devam Et",
+"Learn CCNA":"CCNA Öğren",
+"After English, continue learning networks in Arabic.":"İngilizceden sonra ağları Arapça öğrenmeye devam et.",
+"Open the CCNA Site →":"CCNA Sitesini Aç →",
+"CV Builder":"CV Oluşturucu",
+"Build a correct English CV after you learn.":"Öğrendikten sonra doğru bir İngilizce CV oluştur.",
+"Open the CV Builder →":"CV Oluşturucuyu Aç →",
+"Main Portal":"Ana Portal",
+"All apps and sites in one place.":"Tüm uygulamalar ve siteler tek bir yerde.",
+"Open the Portal →":"Portalı Aç →",
+"Learn English from Zero — a free website that runs in the browser, no server, no subscription.":"Sıfırdan İngilizce öğren — tarayıcıda çalışan ücretsiz bir site, sunucu yok, abonelik yok.",
+"Tens":"Onluklar",
+"0–20":"0–20",
+"grammar rules with examples":"örnekli dilbilgisi kuralları",
+"• Apps":"• Uygulamalar",
+"Find a Job":"İş Bul",
+"HR & Personnel":"İK ve Personel",
+"Free Tools":"Ücretsiz Araçlar",
+"My Profile":"Profilim",
+"Apps Store":"Uygulama Mağazası",
+"Learn English":"İngilizce Öğren",
+"Apps Portal":"Uygulama Portalı"
 }
+};
+const I18N7_R={};
+Object.keys(I18N7).forEach(function(l){const r={};Object.keys(I18N7[l]).forEach(function(k){if(!(I18N7[l][k] in r))r[I18N7[l][k]]=k;});I18N7_R[l]=r;});
+/* T7: dynamic strings from t(en,ar) calls (quizzes, alerts, table heads,
+   aria-labels). "Tens" and "0–20" are covered by I18N7 via t() already. */
+const T7={
+fr:{
+"🔊 Listen":"🔊 Écouter",
+"words":"mots",
+"sentences":"phrases",
+"Lesson":"Leçon",
+"Score":"Score",
+"Your answer":"Ta réponse",
+"Correct answer":"Bonne réponse",
+"Say it out loud 3 times.":"Dis-la à voix haute 3 fois.",
+"Done! 🎉":"Terminé ! 🎉",
+"Your score":"Ton score",
+"Vocabulary quiz":"Quiz de vocabulaire",
+"Sentence quiz":"Quiz de phrases",
+"Question":"Question",
+"What is the meaning of":"Quel est le sens de",
+"Correct!":"Correct !",
+"The correct answer is":"La bonne réponse est",
+"Next →":"Suivant →",
+"Choose the correct translation of":"Choisissez la traduction correcte de",
+"Type at least 2 letters to search.":"Tape au moins 2 lettres pour rechercher.",
+"No results. Try another word.":"Aucun résultat. Essaie un autre mot.",
+"results (showing first 30)":"résultats (30 premiers affichés)",
+"📋 Common Irregular Verbs — Memorize Them As They Are":"📋 Verbes irréguliers courants — Apprenez-les tels quels",
+"These verbs do not add -ed in the past; each has its own form to memorize.":"Ces verbes n'ajoutent pas -ed au passé ; chacun a sa propre forme à mémoriser.",
+"Verb":"Verbe",
+"Past Simple":"Passé simple",
+"Past Participle":"Participe passé",
+"Meaning":"Sens",
+"Amr Mahdey's sites":"Sites d'Amr Mahdey",
+"Statistics":"Statistiques",
+"Are you sure you want to reset your progress?":"Voulez-vous vraiment réinitialiser vos progrès ?",
+"Great! ✔️ Today's lesson is saved. Day streak: ":"Super ! ✔️ La leçon du jour est enregistrée. Jours d'affilée : ",
+"You already finished today's lesson — come back tomorrow for a new lesson.":"Tu as déjà terminé la leçon du jour — reviens demain pour une nouvelle leçon.",
+"Your browser or device does not support speech — read the Arabic-letter pronunciation and repeat it out loud.":"Ton navigateur ou ton appareil ne prend pas en charge la parole — lis la prononciation en lettres arabes et répète-la à voix haute.",
+"Speech is not working on your device right now — use the Arabic-letter pronunciation.":"La parole ne fonctionne pas sur ton appareil pour le moment — utilise la prononciation en lettres arabes."
+},
+it:{
+"🔊 Listen":"🔊 Ascolta",
+"words":"parole",
+"sentences":"frasi",
+"Lesson":"Lezione",
+"Score":"Punteggio",
+"Your answer":"La tua risposta",
+"Correct answer":"Risposta corretta",
+"Say it out loud 3 times.":"Dilla ad alta voce 3 volte.",
+"Done! 🎉":"Fatto! 🎉",
+"Your score":"Il tuo punteggio",
+"Vocabulary quiz":"Quiz di vocaboli",
+"Sentence quiz":"Quiz di frasi",
+"Question":"Domanda",
+"What is the meaning of":"Qual è il significato di",
+"Correct!":"Corretto!",
+"The correct answer is":"La risposta corretta è",
+"Next →":"Avanti →",
+"Choose the correct translation of":"Scegli la traduzione corretta di",
+"Type at least 2 letters to search.":"Scrivi almeno 2 lettere per cercare.",
+"No results. Try another word.":"Nessun risultato. Prova un'altra parola.",
+"results (showing first 30)":"risultati (primi 30)",
+"📋 Common Irregular Verbs — Memorize Them As They Are":"📋 Verbi irregolari comuni — Imparali così come sono",
+"These verbs do not add -ed in the past; each has its own form to memorize.":"Questi verbi non aggiungono -ed al passato; ognuno ha la sua forma da memorizzare.",
+"Verb":"Verbo",
+"Past Simple":"Passato semplice",
+"Past Participle":"Participio passato",
+"Meaning":"Significato",
+"Amr Mahdey's sites":"Siti di Amr Mahdey",
+"Statistics":"Statistiche",
+"Are you sure you want to reset your progress?":"Sei sicuro di voler azzerare i tuoi progressi?",
+"Great! ✔️ Today's lesson is saved. Day streak: ":"Ottimo! ✔️ La lezione di oggi è salvata. Giorni consecutivi: ",
+"You already finished today's lesson — come back tomorrow for a new lesson.":"Hai già finito la lezione di oggi — torna domani per una nuova lezione.",
+"Your browser or device does not support speech — read the Arabic-letter pronunciation and repeat it out loud.":"Il tuo browser o dispositivo non supporta la sintesi vocale — leggi la pronuncia in lettere arabe e ripetila ad alta voce.",
+"Speech is not working on your device right now — use the Arabic-letter pronunciation.":"La sintesi vocale non funziona sul tuo dispositivo al momento — usa la pronuncia in lettere arabe."
+},
+es:{
+"🔊 Listen":"🔊 Escuchar",
+"words":"palabras",
+"sentences":"frases",
+"Lesson":"Lección",
+"Score":"Puntuación",
+"Your answer":"Tu respuesta",
+"Correct answer":"Respuesta correcta",
+"Say it out loud 3 times.":"Dila en voz alta 3 veces.",
+"Done! 🎉":"¡Listo! 🎉",
+"Your score":"Tu puntuación",
+"Vocabulary quiz":"Cuestionario de vocabulario",
+"Sentence quiz":"Cuestionario de frases",
+"Question":"Pregunta",
+"What is the meaning of":"¿Cuál es el significado de",
+"Correct!":"¡Correcto!",
+"The correct answer is":"La respuesta correcta es",
+"Next →":"Siguiente →",
+"Choose the correct translation of":"Elige la traducción correcta de",
+"Type at least 2 letters to search.":"Escribe al menos 2 letras para buscar.",
+"No results. Try another word.":"Sin resultados. Prueba otra palabra.",
+"results (showing first 30)":"resultados (primeros 30)",
+"📋 Common Irregular Verbs — Memorize Them As They Are":"📋 Verbos irregulares comunes — Memorízalos tal cual",
+"These verbs do not add -ed in the past; each has its own form to memorize.":"Estos verbos no añaden -ed en pasado; cada uno tiene su propia forma para memorizar.",
+"Verb":"Verbo",
+"Past Simple":"Pasado simple",
+"Past Participle":"Participio pasado",
+"Meaning":"Significado",
+"Amr Mahdey's sites":"Sitios de Amr Mahdey",
+"Statistics":"Estadísticas",
+"Are you sure you want to reset your progress?":"¿Seguro que quieres restablecer tu progreso?",
+"Great! ✔️ Today's lesson is saved. Day streak: ":"¡Genial! ✔️ La lección de hoy está guardada. Racha de días: ",
+"You already finished today's lesson — come back tomorrow for a new lesson.":"Ya terminaste la lección de hoy — vuelve mañana para una lección nueva.",
+"Your browser or device does not support speech — read the Arabic-letter pronunciation and repeat it out loud.":"Tu navegador o dispositivo no admite la voz — lee la pronunciación en letras árabes y repítela en voz alta.",
+"Speech is not working on your device right now — use the Arabic-letter pronunciation.":"La voz no funciona en tu dispositivo ahora mismo — usa la pronunciación en letras árabes."
+},
+de:{
+"🔊 Listen":"🔊 Anhören",
+"words":"Wörter",
+"sentences":"Sätze",
+"Lesson":"Lektion",
+"Score":"Punktestand",
+"Your answer":"Deine Antwort",
+"Correct answer":"Richtige Antwort",
+"Say it out loud 3 times.":"Sprich ihn 3-mal laut nach.",
+"Done! 🎉":"Fertig! 🎉",
+"Your score":"Dein Punktestand",
+"Vocabulary quiz":"Vokabel-Quiz",
+"Sentence quiz":"Satz-Quiz",
+"Question":"Frage",
+"What is the meaning of":"Was bedeutet",
+"Correct!":"Richtig!",
+"The correct answer is":"Die richtige Antwort ist",
+"Next →":"Weiter →",
+"Choose the correct translation of":"Wähle die richtige Übersetzung von",
+"Type at least 2 letters to search.":"Tippe mindestens 2 Buchstaben zum Suchen.",
+"No results. Try another word.":"Keine Ergebnisse. Versuch ein anderes Wort.",
+"results (showing first 30)":"Ergebnisse (erste 30)",
+"📋 Common Irregular Verbs — Memorize Them As They Are":"📋 Häufige unregelmäßige Verben — Lerne sie, wie sie sind",
+"These verbs do not add -ed in the past; each has its own form to memorize.":"Diese Verben bilden die Vergangenheit nicht mit -ed; jedes hat seine eigene Form zum Auswendiglernen.",
+"Verb":"Verb",
+"Past Simple":"Präteritum",
+"Past Participle":"Partizip Perfekt",
+"Meaning":"Bedeutung",
+"Amr Mahdey's sites":"Websites von Amr Mahdey",
+"Statistics":"Statistiken",
+"Are you sure you want to reset your progress?":"Möchtest du deinen Fortschritt wirklich zurücksetzen?",
+"Great! ✔️ Today's lesson is saved. Day streak: ":"Super! ✔️ Die heutige Lektion ist gespeichert. Tage in Folge: ",
+"You already finished today's lesson — come back tomorrow for a new lesson.":"Du hast die heutige Lektion schon geschafft — komm morgen für eine neue Lektion wieder.",
+"Your browser or device does not support speech — read the Arabic-letter pronunciation and repeat it out loud.":"Dein Browser oder Gerät unterstützt keine Sprachausgabe — lies die Aussprache in arabischen Buchstaben und sprich sie laut nach.",
+"Speech is not working on your device right now — use the Arabic-letter pronunciation.":"Sprachausgabe funktioniert auf deinem Gerät gerade nicht — nutze die Aussprache in arabischen Buchstaben."
+},
+tr:{
+"🔊 Listen":"🔊 Dinle",
+"words":"kelime",
+"sentences":"cümle",
+"Lesson":"Ders",
+"Score":"Puan",
+"Your answer":"Cevabın",
+"Correct answer":"Doğru cevap",
+"Say it out loud 3 times.":"3 kez yüksek sesle söyle.",
+"Done! 🎉":"Bitti! 🎉",
+"Your score":"Puanın",
+"Vocabulary quiz":"Kelime quizi",
+"Sentence quiz":"Cümle quizi",
+"Question":"Soru",
+"What is the meaning of":"Anlamı nedir",
+"Correct!":"Doğru!",
+"The correct answer is":"Doğru cevap:",
+"Next →":"Sonraki →",
+"Choose the correct translation of":"Doğru çevirisini seç:",
+"Type at least 2 letters to search.":"Aramak için en az 2 harf yaz.",
+"No results. Try another word.":"Sonuç yok. Başka bir kelime dene.",
+"results (showing first 30)":"sonuç (ilk 30 gösteriliyor)",
+"📋 Common Irregular Verbs — Memorize Them As They Are":"📋 Yaygın Düzensiz Fiiller — Oldukları Gibi Ezberle",
+"These verbs do not add -ed in the past; each has its own form to memorize.":"Bu fiiller geçmiş zamanda -ed almaz; her birinin ezberlenecek kendi biçimi vardır.",
+"Verb":"Fiil",
+"Past Simple":"Geçmiş zaman",
+"Past Participle":"Geçmiş zaman ortacı",
+"Meaning":"Anlam",
+"Amr Mahdey's sites":"Amr Mahdey'in siteleri",
+"Statistics":"İstatistikler",
+"Are you sure you want to reset your progress?":"İlerlemeni sıfırlamak istediğine emin misin?",
+"Great! ✔️ Today's lesson is saved. Day streak: ":"Harika! ✔️ Bugünün dersi kaydedildi. Gün serisi: ",
+"You already finished today's lesson — come back tomorrow for a new lesson.":"Bugünün dersini zaten bitirdin — yeni bir ders için yarın gel.",
+"Your browser or device does not support speech — read the Arabic-letter pronunciation and repeat it out loud.":"Tarayıcın veya cihazın sesi desteklemiyor — Arap harfleriyle yazılmış telaffuzu oku ve yüksek sesle tekrarla.",
+"Speech is not working on your device right now — use the Arabic-letter pronunciation.":"Ses şu anda cihazında çalışmıyor — Arap harfleriyle yazılmış telaffuzu kullan."
+}
+};
+/* TOPIC: word / sentence / work group tabs. Key = Arabic topic name as stored
+   in WORDS / SENTENCES / WORK; Arabic mode shows the key itself. */
+const TOPIC={
+"🏠 البيت":{en:"🏠 Home",fr:"🏠 Maison",it:"🏠 Casa",es:"🏠 Casa",de:"🏠 Zuhause",tr:"🏠 Ev"},
+"💼 الشغل":{en:"💼 Work",fr:"💼 Travail",it:"💼 Lavoro",es:"💼 Trabajo",de:"💼 Arbeit",tr:"💼 İş"},
+"🍲 الأكل":{en:"🍲 Food",fr:"🍲 Nourriture",it:"🍲 Cibo",es:"🍲 Comida",de:"🍲 Essen",tr:"🍲 Yemek"},
+"✈️ السفر":{en:"✈️ Travel",fr:"✈️ Voyage",it:"✈️ Viaggio",es:"✈️ Viaje",de:"✈️ Reisen",tr:"✈️ Seyahat"},
+"⏰ الوقت":{en:"⏰ Time",fr:"⏰ Temps",it:"⏰ Tempo",es:"⏰ Tiempo",de:"⏰ Zeit",tr:"⏰ Zaman"},
+"👨‍👩‍👧‍👦 الناس":{en:"👨‍👩‍👧‍👦 People",fr:"👨‍👩‍👧‍👦 Gens",it:"👨‍👩‍👧‍👦 Persone",es:"👨‍👩‍👧‍👦 Gente",de:"👨‍👩‍👧‍👦 Menschen",tr:"👨‍👩‍👧‍👦 İnsanlar"},
+"💻 الكمبيوتر والشغل":{en:"💻 Computer & Work",fr:"💻 Ordinateur et travail",it:"💻 Computer e lavoro",es:"💻 Ordenador y trabajo",de:"💻 Computer und Arbeit",tr:"💻 Bilgisayar ve İş"},
+"🏠 في البيت":{en:"🏠 At Home",fr:"🏠 À la maison",it:"🏠 A casa",es:"🏠 En casa",de:"🏠 Zu Hause",tr:"🏠 Evde"},
+"💼 في الشغل":{en:"💼 At Work",fr:"💼 Au travail",it:"💼 Al lavoro",es:"💼 En el trabajo",de:"💼 Bei der Arbeit",tr:"💼 İşte"},
+"🛒 في المحل":{en:"🛒 At the Shop",fr:"🛒 Au magasin",it:"🛒 Al negozio",es:"🛒 En la tienda",de:"🛒 Im Geschäft",tr:"🛒 Mağazada"},
+"🏥 في المستشفى":{en:"🏥 At the Hospital",fr:"🏥 À l'hôpital",it:"🏥 In ospedale",es:"🏥 En el hospital",de:"🏥 Im Krankenhaus",tr:"🏥 Hastanede"},
+"📞 على التليفون":{en:"📞 On the Phone",fr:"📞 Au téléphone",it:"📞 Al telefono",es:"📞 Por teléfono",de:"📞 Am Telefon",tr:"📞 Telefonda"},
+"🙏 طلب المساعدة":{en:"🙏 Asking for Help",fr:"🙏 Demander de l'aide",it:"🙏 Chiedere aiuto",es:"🙏 Pedir ayuda",de:"🙏 Um Hilfe bitten",tr:"🙏 Yardım İsteme"},
+"👋 استقبال المستخدم":{en:"👋 Welcoming the User",fr:"👋 Accueillir l'utilisateur",it:"👋 Accogliere l'utente",es:"👋 Recibir al usuario",de:"👋 Den Nutzer begrüßen",tr:"👋 Kullanıcıyı Karşılama"},
+"🔍 السؤال عن المشكلة":{en:"🔍 Asking About the Problem",fr:"🔍 Se renseigner sur le problème",it:"🔍 Chiedere informazioni sul problema",es:"🔍 Preguntar por el problema",de:"🔍 Nach dem Problem fragen",tr:"🔍 Sorunu Sorma"},
+"🔧 شرح الإصلاح":{en:"🔧 Explaining the Fix",fr:"🔧 Expliquer la réparation",it:"🔧 Spiegare la riparazione",es:"🔧 Explicar la reparación",de:"🔧 Die Reparatur erklären",tr:"🔧 Onarımı Açıklama"},
+"📞📧 تليفون وإيميل":{en:"📞📧 Phone & Email",fr:"📞📧 Téléphone et e-mail",it:"📞📧 Telefono ed e-mail",es:"📞📧 Teléfono y correo",de:"📞📧 Telefon und E-Mail",tr:"📞📧 Telefon ve E-posta"},
+"🎤 مقابلة الشغل":{en:"🎤 Job Interview",fr:"🎤 Entretien d'embauche",it:"🎤 Colloquio di lavoro",es:"🎤 Entrevista de trabajo",de:"🎤 Vorstellungsgespräch",tr:"🎤 İş Görüşmesi"}
+};
+const TITLES={
+en:"Learn English from Zero — Amr Mahdey",
+ar:"تعلّم الإنجليزية من الصفر — Amr Mahdey",
+fr:"Apprendre l'anglais à partir de zéro — Amr Mahdey",
+it:"Imparare l'inglese da zero — Amr Mahdey",
+es:"Aprender inglés desde cero — Amr Mahdey",
+de:"Englisch von Grund auf lernen — Amr Mahdey",
+tr:"Sıfırdan İngilizce öğren — Amr Mahdey"
+};
+const META_DESC={
+en:"Free website to learn English from zero: the alphabet and numbers, 321 words, 210 sentences, 20 grammar rules, work and IT support English, and daily practice.",
+ar:"موقع مجاني لتعلم الإنجليزية من الصفر بالعربي: الحروف والأرقام، 321 كلمة، 210 جملة، 20 قاعدة، إنجليزي الشغل والدعم الفني، وتدريب يومي."
+};
 
 /* ---------- renderers (language-aware) ---------- */
 let curWordTopic=Object.keys(WORDS)[0],curSentTopic=Object.keys(SENTENCES)[0],curWorkTopic=Object.keys(WORK)[0];
 function renderWords(){
   const tabs=Object.keys(WORDS);
-  document.getElementById('wordTabs').innerHTML=tabs.map(tp=>'<button class="btn'+(tp===curWordTopic?' active':'')+'" type="button" onclick=\'curWordTopic='+jq(tp)+';renderWords()\'>'+tp+'</button>').join('');
+  document.getElementById('wordTabs').innerHTML=tabs.map(tp=>'<button class="btn'+(tp===curWordTopic?' active':'')+'" type="button" onclick=\'curWordTopic='+jq(tp)+';renderWords()\'>'+topicLabel(tp)+'</button>').join('');
   const list=WORDS[curWordTopic];
-  document.getElementById('wordBox').innerHTML='<p class="lead">'+list.length+' '+(LANG==='en'?'words':'كلمة')+'</p>'+list.map(w=>{
+  document.getElementById('wordBox').innerHTML='<p class="lead">'+list.length+' '+t('words','كلمة')+'</p>'+list.map(w=>{
     let h='<div class="wordrow"><span><span class="en">'+esc(w[0])+'</span>'+speakBtn(w[0]);
     if(LANG==='ar')h+=' <span class="pron">('+esc(w[2])+')</span> — <b>'+esc(w[1])+'</b>';
     h+='</span>';
@@ -1471,26 +2183,26 @@ function sentRows(list){
     h+='</span>';
     if(LANG==='ar')h+='<span>'+esc(s[2])+'</span>';
     h+='</div>';
-    if(s[3])h+='<div class="note">'+esc(LANG==='en'?s[3][0]:s[3][1])+'</div>';
+    if(s[3])h+='<div class="note">'+esc(LANG==='ar'?s[3][1]:s[3][0])+'</div>';
     return h;
   }).join('');
 }
 function renderSentences(){
   const tabs=Object.keys(SENTENCES);
-  document.getElementById('sentTabs').innerHTML=tabs.map(tp=>'<button class="btn'+(tp===curSentTopic?' active':'')+'" type="button" onclick=\'curSentTopic='+jq(tp)+';renderSentences()\'>'+tp+'</button>').join('');
-  document.getElementById('sentBox').innerHTML='<p class="lead">'+SENTENCES[curSentTopic].length+' '+(LANG==='en'?'sentences':'جملة')+'</p>'+sentRows(SENTENCES[curSentTopic]);
+  document.getElementById('sentTabs').innerHTML=tabs.map(tp=>'<button class="btn'+(tp===curSentTopic?' active':'')+'" type="button" onclick=\'curSentTopic='+jq(tp)+';renderSentences()\'>'+topicLabel(tp)+'</button>').join('');
+  document.getElementById('sentBox').innerHTML='<p class="lead">'+SENTENCES[curSentTopic].length+' '+t('sentences','جملة')+'</p>'+sentRows(SENTENCES[curSentTopic]);
 }
 function renderGrammar(){
   document.getElementById('grammarBox').innerHTML=GRAMMAR.map(g=>{
-    const title=LANG==='en'?g.t_en:g.t_ar, rule=LANG==='en'?g.rule_en:g.rule_ar;
+    const title=LANG==='ar'?g.t_ar:g.t_en, rule=LANG==='ar'?g.rule_ar:g.rule_en;
     return '<div class="card" style="margin-bottom:12px"><h3>'+esc(title)+'</h3><p>'+esc(rule)+'</p>'+
       g.ex.map(e=>'<div class="wordrow"><span><span class="en">'+esc(e[0])+'</span>'+speakBtn(e[0])+'</span>'+(LANG==='ar'?'<span>'+esc(e[1])+'</span>':'')+'</div>').join('')+'</div>';
   }).join('');
 }
 function renderWork(){
   const tabs=Object.keys(WORK);
-  document.getElementById('workTabs').innerHTML=tabs.map(tp=>'<button class="btn'+(tp===curWorkTopic?' active':'')+'" type="button" onclick=\'curWorkTopic='+jq(tp)+';renderWork()\'>'+tp+'</button>').join('');
-  document.getElementById('workBox').innerHTML='<p class="lead">'+WORK[curWorkTopic].length+' '+(LANG==='en'?'sentences':'جملة')+'</p>'+sentRows(WORK[curWorkTopic]);
+  document.getElementById('workTabs').innerHTML=tabs.map(tp=>'<button class="btn'+(tp===curWorkTopic?' active':'')+'" type="button" onclick=\'curWorkTopic='+jq(tp)+';renderWork()\'>'+topicLabel(tp)+'</button>').join('');
+  document.getElementById('workBox').innerHTML='<p class="lead">'+WORK[curWorkTopic].length+' '+t('sentences','جملة')+'</p>'+sentRows(WORK[curWorkTopic]);
 }
 
 /* ---------- daily lesson ---------- */
@@ -1504,7 +2216,7 @@ function showDaily(){
   const day=Math.floor(Date.now()/864e5);
   const start=(day*10)%all.length;
   const set=[];for(let i=0;i<10;i++)set.push(all[(start+i)%all.length]);
-  document.getElementById('dailyBox').innerHTML='<p class="lead">'+t('Lesson','درس')+' '+(day%365+1)+' — 10 '+(LANG==='en'?'sentences':'جمل')+'</p>'+sentRows(set);
+  document.getElementById('dailyBox').innerHTML='<p class="lead">'+t('Lesson','درس')+' '+(day%365+1)+' — 10 '+t('sentences','جمل')+'</p>'+sentRows(set);
 }
 
 /* ---------- quizzes with end-review ---------- */
@@ -1532,7 +2244,7 @@ function showVQ(){
     showReview(t('Vocabulary quiz','اختبار الكلمات'),vqRows,vqScore,vqQs.length);return;
   }
   const w=vqQs[vqIdx];
-  const askEn=LANG==='en';
+  const askEn=LANG!=='ar';
   const qText=askEn?w[1]:w[0];
   const right=askEn?w[0]:w[1];
   const pool=shuffle(Object.keys(WORDS).flatMap(k=>WORDS[k])).filter(x=>x[askEn?0:1]!==right);
@@ -1564,7 +2276,7 @@ function showSQ(){
     showReview(t('Sentence quiz','اختبار الجمل'),sqRows,sqScore,sqQs.length);return;
   }
   const s=sqQs[sqIdx];
-  const askEn=LANG==='en';
+  const askEn=LANG!=='ar';
   const qText=askEn?s[2]:s[0];
   const right=askEn?s[0]:s[2];
   const pool=shuffle(allSentences()).filter(x=>x[askEn?2:0]!==right);
@@ -1611,18 +2323,19 @@ function doSearch(){
 }
 
 /* ---------- init ---------- */
-try{const l=localStorage.getItem('eng-lang');if(l==='ar'){LANG='ar';}}catch(e){}
-root.setAttribute('lang',LANG);
-root.setAttribute('dir',LANG==='ar'?'rtl':'ltr');
-document.getElementById('langBtn').textContent=LANG==='en'?'عربي':'English';
-document.getElementById('themeBtn').textContent=LANG==='en'?'🌙 Dark':'🌙 ليلي';
-applyI18n();
-renderProg();renderZero();renderWords();renderSentences();renderGrammar();renderIrregular();renderWork();renderDaily();renderSpeak();
-document.getElementById('langBtn').addEventListener('click',toggleLang);
+(function(){
+  var saved=null;
+  try{saved=localStorage.getItem('amr-lang-v1');}catch(e){}
+  if(!saved){try{var old=localStorage.getItem('eng-lang');if(old&&LANGS.indexOf(old)>=0){saved=old;try{localStorage.setItem('amr-lang-v1',old);}catch(e2){}}}catch(e){}}
+  if(LANGS.indexOf(saved)<0)saved='en';
+  applyLang(saved); /* static HTML is Arabic; applyLang normalizes to EN, then to the target */
+})();
+document.getElementById('langBtn').addEventListener('click',function(ev){toggleLangMenu(ev);});
+document.querySelectorAll('#langMenu [role="menuitemradio"]').forEach(function(b){b.addEventListener('click',function(){selectLangMenu(b.getAttribute('data-lang'));});});
 </script>
 <script>
 /* Firebase config — Amr Mahdey Apps (stats only; loaded on demand by the Amr Stats snippet). */
-var FB_CONFIG = {apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7'};
+var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7'};
 </script>
 <script>
 /* ============ Amr Mahdey Stats — anonymous visit counter + dashboard ============
@@ -1675,7 +2388,7 @@ var FB_CONFIG = {apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.
    ========================================================================== */
 (function () {
   var APP_ID = 'englishsite';
-  var DEFAULT_LANG = 'ar';
+  var DEFAULT_LANG = 'en';
   var LS_KEY = 'amr-stats-v1';
   var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var cloudAttempted = false, cloudReady = false, analyticsDone = false;
@@ -1769,7 +2482,7 @@ var FB_CONFIG = {apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.
     try {
       if (typeof FB_CONFIG !== 'undefined' && FB_CONFIG && FB_CONFIG.projectId) return FB_CONFIG;
     } catch (e) {}
-    return { apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7' };
+    return { apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7' };
   }
   function measurementId() { try { var c = fbConfig(); return c.measurementId || ''; } catch (e) { return ''; } }
 
