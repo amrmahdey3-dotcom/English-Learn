@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تعلّم الإنجليزية من الصفر — Amr Mahdey</title>
-<meta name="description" content="موقع مجاني لتعلم الإنجليزية من الصفر بالعربي: الحروف والأرقام، 300 كلمة، 200 جملة، قواعد، إنجليزي الشغل والدعم الفني، وتدريب يومي.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1B33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23FFD666' font-family='sans-serif' font-weight='bold'%3E%D9%85%3C/text%3E%3C/svg%3E">
+<meta name="description" content="موقع مجاني لتعلم الإنجليزية من الصفر بالعربي: الحروف والأرقام، 321 كلمة، 210 جمل، 20 قاعدة، إنجليزي الشغل والدعم الفني، وتدريب يومي.">
 <script>try{var _l=localStorage.getItem('eng-lang')||'en';document.documentElement.lang=_l;document.documentElement.dir=_l==='ar'?'rtl':'ltr';}catch(e){document.documentElement.lang='en';document.documentElement.dir='ltr';}</script>
 <style>
 :root{
@@ -79,6 +80,157 @@ footer a{color:var(--gold)}
 .pill{display:inline-block;background:var(--surface-2);border:1px solid var(--line);border-radius:20px;padding:2px 12px;margin:2px;font-size:.92rem}
 ul{padding-inline-start:20px}
 @media(max-width:560px){.hero{padding:32px 0 40px}nav{width:100%}}
+
+/* AMUI:START — Amr Mahdey UI shared snippet v1 (extracted 2026-11-30)
+   Source: ~/workspace/apps/template/amr-mahdey-ui.css v7.0 (round 31 / publish 19).
+   Contains ONLY what is provably shared across the apps:
+   (1) the v5 extension tokens (section A) — byte-identical in all 5 app files;
+   (2) the RTL-hardening rules (section D, round 31) + the one [dir="rtl"] rule
+       from section C (switch knob direction).
+   DELIBERATELY EXCLUDED:
+   - Base palette / type / spacing tokens (:root light + body.dark) — drift-audit §B:
+     CV Builder's values differ; unifying them now would change its pixels.
+   - The icon registry (section B, 64 --ic-* data-URI vars) — provably shared in the
+     apps, but the sites use their own inline SVG icons; registry lives at
+     ~/workspace/apps/template/icons.json if a site agent needs it.
+   - Section C shared rules (buttons, cards, modals, toasts, grids) — they reference
+     per-app tokens (--brand, --surface, --line, ...) whose values differ per app.
+   - Self-hosted @font-face rules — the sites do not share the apps' fonts/ layout.
+   Usage: paste this whole block between the AMUI:START / AMUI:END markers in a
+   site's <style>. All RTL rules are scoped to [dir="rtl"], so LTR renders are
+   unaffected. */
+/* ---- A. Extended tokens (v5, byte-identical in all 5 app files) ---- */
+:root{--sp-7:28px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--fs-xs:11px;--fs-h3:15px;--fs-lead:17px;--z-nav:20;--z-modal:100;--z-toast:120;--focus-ring:0 0 0 3px rgba(14,165,233,.35);--ease:.15s ease;--container:1080px;--container-wide:1200px;--container-xl:1280px}
+/* ---- C. (one rule) RTL switch knob — from section C, line 150 ---- */
+[dir="rtl"] .r28-switch input:checked+.track::after{transform:translateX(-20px)}
+/* ---- D. RTL hardening (v7, round 31) ----
+   Every rule here is scoped to [dir="rtl"] (or to opt-in utility
+   classes no element uses yet), so LTR renders are pixel-identical
+   to v6. Verified on /tmp copies: LTR screenshots before/after are
+   identical (see template/rtl-audit.md §5). What the shared source
+   CANNOT fix — per-app selectors that outrank these rules, inline
+   styles, and JS-rendered markup — is listed per file in the audit
+   as exact fixes for the file agents. */
+
+/* D.0 Safe-area insets are PHYSICAL screen edges: in RTL the
+   inline-start edge is the physical right edge, so it must take
+   the right inset (and vice versa). LTR keeps the v6 values. */
+[dir="rtl"] main{padding-inline-start:max(16px,env(safe-area-inset-right,0px));padding-inline-end:max(16px,env(safe-area-inset-left,0px))}
+
+/* D.1 Directional icons flip; symmetric icons never do. Mark an
+   icon directional in markup: class="ic ic--dir", class="flip-rtl",
+   or svg[data-dir="flip"]. Applies to arrows, chevrons, send,
+   undo/redo, forward/back, external-link arrows. (The portal's
+   .open-link arrow already flips per-app; this is the shared rule
+   for the other four files.) */
+[dir="rtl"] .ic--dir,[dir="rtl"] .flip-rtl,[dir="rtl"] svg[data-dir="flip"]{transform:scaleX(-1)}
+
+/* D.2 Nav / tab fade edges mirror in RTL. (NetTools, Hub and HR
+   already carry this per-app; the shared rule covers the portal
+   and CV Builder navs too.) */
+[dir="rtl"] nav,[dir="rtl"] .tabs,[dir="rtl"] .tab-nav,[dir="rtl"] .nav-scroll{-webkit-mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+
+/* D.3 Tables: cell text follows the reading direction. This beats
+   per-app `th,td{text-align:left}` on specificity, and the injected
+   region sits after the per-app rules, so it wins ties too.
+   Cells that must stay put (mono results, numbers) keep their own
+   rule — see the per-file fixes in rtl-audit.md. */
+[dir="rtl"] th,[dir="rtl"] td{text-align:start}
+
+/* D.4 Forms: fields and labels read from the inline-start side.
+   Latin-only fields NEVER flip — the type-specific rules below
+   beat the generic rule on specificity. */
+[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea{text-align:start}
+[dir="rtl"] input::placeholder,[dir="rtl"] textarea::placeholder{text-align:start}
+[dir="rtl"] label{text-align:start}
+[dir="rtl"] input[type="email"],[dir="rtl"] input[type="tel"],[dir="rtl"] input[type="url"],[dir="rtl"] input[type="number"],[dir="rtl"] input[type="password"],[dir="rtl"] input.ltr,[dir="rtl"] select.ltr,[dir="rtl"] textarea.ltr{direction:ltr;text-align:left}
+
+/* D.5 Bidi isolation: numbers, Latin terms, code and keyboard hints
+   inside RTL sentences must not leak direction into neighbours.
+   Wrap them in <bdi>, a dir="ltr" span, .ltr, or .bidi-num.
+   .ltr is free to use in any file; nothing uses it yet, so LTR
+   renders cannot change. */
+.ltr{direction:ltr;unicode-bidi:isolate}
+.bidi-num{unicode-bidi:isolate}
+[dir="rtl"] code,[dir="rtl"] pre,[dir="rtl"] kbd,[dir="rtl"] .mono,[dir="rtl"] .r28-kbd{direction:ltr;unicode-bidi:isolate}
+[dir="rtl"] .r28-chip,[dir="rtl"] .r28-alert{unicode-bidi:isolate}
+
+/* D.6 Progress fill grows from the inline-start edge in RTL (the
+   block already aligns there by the over-constrained-margin rule);
+   only the gradient direction needs mirroring so the brand colour
+   stays at the leading edge. */
+[dir="rtl"] .r28-progress>i{background:linear-gradient(270deg,var(--brand),var(--accent))}
+
+/* D.7 Language switch cleanliness: the switch sets
+   documentElement.dir (ar -> rtl, else ltr) AND .lang. A page that
+   flips its strings without flipping dir is broken by definition —
+   never add a rule that hides [dir] dependence. The language menu
+   itself is anchored with inset-inline-end:0 in four files; CV
+   Builder's right:0 menu is a per-file fix (see rtl-audit.md). */
+[dir="rtl"] .lang-menu [role="menuitemradio"]{text-align:start}
+/* AMUI:END */
+/* Cross-links bar + footer (transcribed by hand from shared/nav-v1.html —
+   NOT regex-extracted: that file's header comment contains a literal "<style>"
+   string which breaks naive <style> extraction and swallows the rules). */
+.amui-xnav{background:linear-gradient(135deg,var(--navy-900,#10233F),var(--navy-950,#0A1B33));color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,214,102,.35)}
+.amui-xnav-row{display:flex;align-items:center;gap:2px;max-width:1080px;margin:0 auto;padding:6px 12px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.amui-xnav-row::-webkit-scrollbar{display:none}
+.amui-xnav-brand{font-weight:800;font-size:.95rem;color:#fff;text-decoration:none;padding:6px 10px;flex:none}
+.amui-xnav-brand span{color:var(--gold,#FFD666)}
+.amui-xnav-row a.amui-xlink{color:var(--gold,#FFD666);text-decoration:none;padding:6px 9px;border-radius:8px;font-size:.88rem;flex:none}
+.amui-xnav-row a.amui-xlink:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.amui-xnav-row a.amui-xlink[aria-current="page"]{background:rgba(255,214,102,.18);color:#fff;font-weight:700}
+.amui-xnav-sep{color:rgba(255,255,255,.35);flex:none;padding:0 2px}
+.amui-xfoot{background:linear-gradient(135deg,var(--navy-900,#10233F),var(--navy-950,#0A1B33));color:#CFE0F2;margin-top:32px}
+.amui-xfoot-inner{max-width:1080px;margin:0 auto;padding:20px 16px 24px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.amui-xfoot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.amui-xfoot a{color:var(--gold,#FFD666);text-decoration:none;font-size:.92rem}
+.amui-xfoot a:hover{color:#fff;text-decoration:underline}
+.amui-xfoot-credit{font-size:.9rem;color:#CFE0F2}
+.amui-xfoot-credit b{color:#fff}
+
+/* english-learn local: the shared xnav is sticky, but this site already has its own
+   sticky header (brand + in-page nav + theme/lang buttons). Keep the cross-links bar
+   in normal flow so it never covers the site header when scrolled. */
+.amui-xnav{position:static !important}
+
+/* Amr Stats — anonymous visit counter dashboard */
+.amr-stats-section{padding:28px 0}
+.amr-stats{background:var(--surface,#FFFFFF);border:1px solid var(--line,#DBE2EA);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(10,27,51,.06)}
+.amr-stats-title{font-size:1.25rem;margin-bottom:14px;color:var(--ink,#17222E)}
+.amr-stats-title::after{content:"";display:block;width:56px;height:3px;background:var(--gold,#FFD666);border-radius:2px;margin-top:6px}
+.amr-stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:14px}
+.amr-stats-card{background:var(--surface-2,#F5F8FB);border:1px solid var(--line,#DBE2EA);border-radius:12px;padding:14px;text-align:center}
+.amr-stats-num{font-size:1.6rem;font-weight:800;color:var(--brand,#1F4E8C);line-height:1.2}
+.amr-stats-lbl{font-size:.88rem;color:var(--muted,#5B6B7C);margin-top:2px}
+.amr-stats h4{font-size:1rem;margin:14px 0 6px;color:var(--ink,#17222E)}
+.amr-stats-regions{list-style:none}
+.amr-stats-regions li{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px dashed var(--line,#DBE2EA);font-size:.95rem}
+.amr-stats-regions li:last-child{border-bottom:0}
+.amr-stats-regions b{color:var(--brand,#1F4E8C);white-space:nowrap}
+.amr-stats-note{font-size:.88rem;color:var(--muted,#5B6B7C);margin:10px 0}
+.amr-stats-age{font-size:.88rem;color:var(--muted,#5B6B7C);background:var(--gold-soft,#FEF3C7);border:1px solid var(--line,#DBE2EA);border-radius:10px;padding:10px 12px;margin-top:12px}
+.amr-stats-refresh{border:1px solid var(--gold-500,#E9B949);background:var(--gold,#FFD666);color:#1A1405;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.9rem;font-family:inherit;font-weight:700;margin-top:6px}
+.amr-stats-refresh:hover{filter:brightness(.97)}
+.amr-stats-empty{color:var(--muted,#5B6B7C);font-size:.92rem}
+.amr-stats-cloud{margin-top:6px}
+html[data-theme="dark"] .amr-stats{box-shadow:0 2px 12px rgba(0,0,0,.35)}
+html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
+/* Amr Stats v2 — mockup layout: chart, region bars, age bars */
+.amr-stats-chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding:10px 4px 0;border-bottom:1px solid var(--line,#DBE2EA)}
+.amr-stats-chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.amr-stats-chart-val{font-size:.8rem;font-weight:700;color:var(--brand,#1F4E8C)}
+.amr-stats-chart-bar{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,var(--gold,#FFD666),var(--gold-500,#E9B949));border-radius:6px 6px 0 0}
+.amr-stats-chart-lbl{font-size:.72rem;color:var(--muted,#5B6B7C)}
+.amr-stats-bars,.amr-stats-agebars{list-style:none;margin:0;padding:0}
+.amr-stats-bars li,.amr-stats-agebars li{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px dashed var(--line,#DBE2EA);font-size:.95rem}
+.amr-stats-bars li:last-child,.amr-stats-agebars li:last-child{border-bottom:0}
+.amr-stats-bars b,.amr-stats-agebars b{color:var(--brand,#1F4E8C);white-space:nowrap}
+.amr-stats-bar-lbl{flex:0 0 110px;font-size:.9rem}
+.amr-stats-bar-track{flex:1;height:10px;background:var(--surface-2,#F5F8FB);border:1px solid var(--line,#DBE2EA);border-radius:6px;overflow:hidden}
+.amr-stats-bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--brand,#1F4E8C),var(--gold-500,#E9B949))}
+.amr-stats-daysline{font-size:.92rem;color:var(--muted,#5B6B7C);margin:0 0 10px}
+.amr-stats-sub{font-size:.82rem;color:var(--muted,#5B6B7C);font-weight:400}
 </style>
 </head>
 <body>
@@ -99,6 +251,21 @@ ul{padding-inline-start:20px}
   </div>
 </header>
 
+<nav class="amui-xnav" aria-label="مواقع عمرو مهدي">
+  <div class="amui-xnav-row">
+    <a class="amui-xnav-brand" href="https://amrmahdey3-dotcom.github.io/apps/">عمرو مهدي <span>• تطبيقات</span></a>
+    <span class="amui-xnav-sep" aria-hidden="true">|</span>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/ccna-learn/">تعلم CCNA</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">باني السيرة الذاتية</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/job-search/">البحث عن شغل</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/hr-personnel/">شؤون الموظفين</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/free-tools/">أدوات مجانية</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/personal-portfolio/">الملف الشخصي</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/apps-store/">متجر التطبيقات</a>
+    <a class="amui-xlink" href="https://amrmahdey3-dotcom.github.io/English-Learn/" aria-current="page">تعلم الإنجليزية</a>
+  </div>
+</nav>
+
 <main id="top">
 <section class="hero">
   <div class="wrap">
@@ -109,10 +276,11 @@ ul{padding-inline-start:20px}
       <a class="btn" href="#practice" style="color:#fff;background:transparent;border-color:#fff">تدرّب اليوم</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>300+</b><span>كلمة مهمة بمعناها وجملة عليها</span></div>
-      <div class="stat"><b>200+</b><span>جملة كاملة من الحياة اليومية</span></div>
-      <div class="stat"><b>100+</b><span>جملة دعم فني ومقابلات شغل</span></div>
+      <div class="stat"><b>321</b><span>كلمة مهمة بمعناها وجملة عليها</span></div>
+      <div class="stat"><b>210</b><span>جملة كاملة من الحياة اليومية</span></div>
+      <div class="stat"><b>110</b><span>جملة دعم فني ومقابلات شغل</span></div>
       <div class="stat"><b>10</b><span>جمل كل يوم — درس يومي قصير</span></div>
+      <div class="stat"><b>20</b><span>قاعدة نحوية بأمثلة</span></div>
     </div>
   </div>
 </section>
@@ -161,8 +329,8 @@ ul{padding-inline-start:20px}
 
 <section id="words">
   <div class="wrap">
-    <h2>📖 بنك الكلمات — 300 كلمة مهمة</h2>
-    <p class="lead">أهم 300 كلمة في الإنجليزي اليومي، متقسمة 6 مجموعات. كل كلمة معاها معناها بالعربي، ونطقها بحروف عربية، وجملة عليها — احفظ 10 كلمات كل يوم.</p>
+    <h2>📖 بنك الكلمات — 321 كلمة مهمة</h2>
+    <p class="lead">أهم 321 كلمة في الإنجليزي اليومي، متقسمة 7 مجموعات. كل كلمة معاها معناها بالعربي، ونطقها بحروف عربية، وجملة عليها — احفظ 10 كلمات كل يوم.</p>
     <div class="tabs" id="wordTabs"></div>
     <div class="card"><div id="wordBox"></div></div>
   </div>
@@ -170,7 +338,7 @@ ul{padding-inline-start:20px}
 
 <section id="sentences">
   <div class="wrap">
-    <h2>💬 الجمل الكاملة — 200+ جملة من الحياة</h2>
+    <h2>💬 الجمل الكاملة — 210 جملة من الحياة</h2>
     <p class="lead">مش كلمات لوحدها — جمل كاملة تقولها في مواقف حقيقية. كل جملة معاها ترجمتها ونطقها بحروف عربية، وزرار سماعة تسمع بيه النطق.</p>
     <div class="tabs" id="sentTabs"></div>
     <div class="card"><div id="sentBox"></div></div>
@@ -180,14 +348,15 @@ ul{padding-inline-start:20px}
 <section id="grammar">
   <div class="wrap">
     <h2>📏 القواعد — من الصفر وببساطة</h2>
-    <p class="lead">كل قاعدة مشروحة بالعربي بأمثلة قصيرة. متقلقش من المصطلحات — اقرأ المثال، وكرر الجمل بصوت عالي.</p>
+    <p class="lead">20 قاعدة مشروحة بالعربي بأمثلة قصيرة — من المبتدئ إلى المتقدم. متقلقش من المصطلحات — اقرأ المثال، وكرر الجمل بصوت عالي.</p>
     <div id="grammarBox"></div>
+    <div id="irregBox" style="margin-top:14px"></div>
   </div>
 </section>
 
 <section id="work">
   <div class="wrap">
-    <h2>💼 إنجليزي الشغل والدعم الفني — 100+ جملة</h2>
+    <h2>💼 إنجليزي الشغل والدعم الفني — 110 جملة</h2>
     <p class="lead">جمل جاهزة لمجال عمرو: دعم فني، تليفون، إيميل، ومقابلة شغل — كل جملة بترجمتها ونطقها.</p>
     <div class="tabs" id="workTabs"></div>
     <div class="card"><div id="workBox"></div></div>
@@ -263,11 +432,31 @@ ul{padding-inline-start:20px}
 </section>
 </main>
 
-<footer>
+
+<!-- Statistics (Amr Stats — anonymous visit counter). -->
+<section class="amr-stats-section" aria-label="الإحصائيات">
   <div class="wrap">
-    <p><b>Developed by Amr Mahdey</b></p>
-    <p>تعلّم الإنجليزية من الصفر — موقع مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.</p>
-    <p><a href="https://amrmahdey3-dotcom.github.io/apps/">amrmahdey3-dotcom.github.io/apps</a> · <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a> · <a href="https://github.com/amrmahdey3-dotcom/it-support-portfolio">GitHub</a></p>
+    <div data-amr-stats="englishsite"></div>
+  </div>
+</section>
+
+<footer class="amui-xfoot">
+  <div class="amui-xfoot-inner">
+    <p style="width:100%">تعلّم الإنجليزية من الصفر — موقع مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.</p>
+    <div class="amui-xfoot-links">
+      <a href="https://amrmahdey3-dotcom.github.io/apps/">بوابة التطبيقات</a>
+      <a href="https://amrmahdey3-dotcom.github.io/ccna-learn/">تعلم CCNA</a>
+      <a href="https://amrmahdey3-dotcom.github.io/cv-builder-site/">باني السيرة الذاتية</a>
+      <a href="https://amrmahdey3-dotcom.github.io/job-search/">البحث عن شغل</a>
+      <a href="https://amrmahdey3-dotcom.github.io/hr-personnel/">شؤون الموظفين</a>
+      <a href="https://amrmahdey3-dotcom.github.io/free-tools/">أدوات مجانية</a>
+      <a href="https://amrmahdey3-dotcom.github.io/personal-portfolio/">الملف الشخصي</a>
+      <a href="https://amrmahdey3-dotcom.github.io/apps-store/">متجر التطبيقات</a>
+      <a href="https://amrmahdey3-dotcom.github.io/English-Learn/">تعلم الإنجليزية</a>
+      <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a>
+      <a href="https://github.com/amrmahdey3-dotcom">GitHub</a>
+    </div>
+    <p class="amui-xfoot-credit"><b>Developed by Amr Mahdey</b></p>
   </div>
 </footer>
 
@@ -312,7 +501,8 @@ function speak(text){
   }catch(e){alert('النطق مش شغال على جهازك دلوقتي — استخدم النطق المكتوب بحروف عربية.');}
 }
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function speakBtn(text){return ' <button class="speak" type="button" onclick="speak('+JSON.stringify(text)+')">'+t('🔊 Listen','🔊 اسمع')+'</button>';}
+function jq(s){return JSON.stringify(s).replace(/&/g,'&amp;').replace(/'/g,'&#39;');}
+function speakBtn(text){return ' <button class="speak" type="button" onclick=\'speak('+jq(text)+')\'>'+t('🔊 Listen','🔊 اسمع')+'</button>';}
 
 /* ---------- level 0 data ---------- */
 const ALPHA=[["A","إيه","a"],["B","بي","b"],["C","سي","c"],["D","دي","d"],["E","إي","e"],["F","إف","f"],["G","جي","g"],["H","إتش","h"],["I","آي","i"],["J","جاي","j"],["K","كاي","k"],["L","إل","l"],["M","إم","m"],["N","إن","n"],["O","أو","o"],["P","بي","p"],["Q","كيو","q"],["R","آر","r"],["S","إس","s"],["T","تي","t"],["U","يو","u"],["V","ڤي","v"],["W","دبليو","w"],["X","إكس","x"],["Y","واي","y"],["Z","زد","z"]];
@@ -322,7 +512,7 @@ const MONTHS=[["January","جانواري","يناير"],["February","فبراو�
 const GREET=[
 ["Hello.","هالو","أهلاً / مرحباً.","مرحباً."],
 ["Good morning.","جود مورنينج","صباح الخير.","صباح الخير."],
-["Good afternoon.","جود أفترنون","مساء الخير (بعد الظهر).","طاب يومك."],
+["Good afternoon.","جود أفترنون","مساء الخير (بعد الظهر).","مساء الخير (بعد الظهر)."],
 ["Good evening.","جود إيڤنينج","مساء الخير (المساء).","مساء الخير."],
 ["Good night.","جود نايت","تصبح على خير.","تصبح على خير."],
 ["How are you?","هاو آر يو؟","كيف حالك؟","كيف حالك؟"],
@@ -466,7 +656,8 @@ const WORDS={
 ["price","سعر","برايس","What is the price?","ما السعر؟"],
 ["free","مجاني","فري","This is free.","هذا مجاني."],
 ["busy","مشغول","بيزي","I am busy today.","أنا مشغول اليوم."],
-["ready","جاهز","رِدي","Are you ready?","هل أنت جاهز؟"]
+["ready","جاهز","رِدي","Are you ready?","هل أنت جاهز؟"],
+["break","استراحة / يكسر","بريك","I need a break.","أحتاج استراحة."]
 ]
 };
 
@@ -479,7 +670,6 @@ Object.assign(WORDS,{
 ["drink","يشرب","درينك","I drink water every day.","أشرب الماء كل يوم."],
 ["cook","يطبخ","كوك","My mother cooks well.","أمي تطبخ جيداً."],
 ["hungry","جائع","هنجري","I am hungry.","أنا جائع."],
-["honest","صادق","أونست","She is honest.","هي صادقة."],
 ["delicious","لذيذ","ديليشس","This food is delicious.","هذا الطعام لذيذ."],
 ["sweet","حلو","سويت","This cake is sweet.","هذه الكعكة حلوة."],
 ["salty","مالح","سولتي","The soup is salty.","الشوربة مالحة."],
@@ -516,7 +706,6 @@ Object.assign(WORDS,{
 ["fork","شوكة","فورك","Use a fork.","استخدم شوكة."],
 ["knife","سكين","نايف","The knife is sharp.","السكين حاد."],
 ["napkin","منديل","نابكن","I need a napkin.","أحتاج منديلاً."],
-["break","استراحة / يكسر","بريك","I need a break.","أحتاج استراحة."],
 ["taste","مذاق / يتذوق","تيست","Taste this food.","تذوق هذا الطعام."],
 ["smell","رائحة / يشم","سمِل","The food smells good.","رائحة الطعام جيدة."],
 ["full","شبعان / ممتلئ","فُل","I am full.","أنا شبعان."],
@@ -680,7 +869,31 @@ Object.assign(WORDS,{
 ["sick","مريض","سيك","He is sick today.","هو مريض اليوم."],
 ["healthy","صحي / بصحة جيدة","هيلثي","I am healthy.","أنا بصحة جيدة."],
 ["excited","متحمس","إكسايتد","I am excited.","أنا متحمس."],
-["worried","قلق","ووريد","Do not be worried.","لا تقلق."]
+["worried","قلق","ووريد","Do not be worried.","لا تقلق."],
+["honest","صادق","أونست","She is honest.","هي صادقة."]
+]
+});
+Object.assign(WORDS,{
+"💻 الكمبيوتر والشغل":[
+["restart","يعيد التشغيل","ريستارت","Please restart your computer.","أعد تشغيل جهازك من فضلك."],
+["update","يحدّث","أبديت","I need to update the program.","أحتاج إلى تحديث البرنامج."],
+["install","يثبّت","إنستول","Please install this program.","ثبّت هذا البرنامج من فضلك."],
+["download","ينزّل","داونلود","I will download the file.","سأنزّل الملف."],
+["upload","يرفع","أبلود","Upload the photo, please.","ارفع الصورة من فضلك."],
+["software","برنامج / برمجيات","سوفتوير","This software is free.","هذا البرنامج مجاني."],
+["hardware","عتاد / أجهزة","هاردوير","The hardware is new.","الأجهزة جديدة."],
+["account","حساب","أكاونت","I forgot my account password.","نسيت كلمة مرور حسابي."],
+["login","تسجيل الدخول","لوج إن","Please login with your username.","سجّل الدخول باسم المستخدم الخاص بك من فضلك."],
+["settings","الإعدادات","سِتينجز","Open Settings, please.","افتح الإعدادات من فضلك."],
+["browser","المتصفح","براوزر","Open the browser.","افتح المتصفح."],
+["folder","مجلد","فولدر","Put the files in this folder.","ضع الملفات في هذا المجلد."],
+["keyboard","لوحة مفاتيح","كيبورد","The keyboard is not working.","لوحة المفاتيح لا تعمل."],
+["mouse","فأرة","ماوس","Click with the mouse.","اضغط بالفأرة."],
+["screen","شاشة","سكرين","The screen is black.","الشاشة سوداء."],
+["cable","كابل","كيبل","Check the cable, please.","افحص الكابل من فضلك."],
+["router","موجّه / راوتر","راوتر","Restart the router.","أعد تشغيل الراوتر."],
+["backup","نسخة احتياطية","باك أب","I made a backup of my files.","عملت نسخة احتياطية من ملفاتي."],
+["virus","فيروس","ڤايرس","The computer has a virus.","الجهاز به فيروس."]
 ]
 });
 
@@ -845,7 +1058,7 @@ Object.assign(SENTENCES,{
 ["He is not here now.","هي إز نوت هير ناو","هو ليس هنا الآن."],
 ["Can I take a message?","كان آي تيك أ ميسيج؟","هل يمكنني أخذ رسالة؟"],
 ["Please call me back.","بليز كول مي باك","اتصل بي لاحقاً من فضلك."],
-["My number is 01099163280.","ماي نمبر إز زيرو وَن زيرو ناين ناين وَن سيكس ثري تو إيت زيرو","رقمي هو 01099163280."],
+["My number is 01000000000.","ماي نمبر إز زيرو وَن زيرو زيرو زيرو زيرو زيرو زيرو زيرو زيرو زيرو","رقمي هو 01000000000."],
 ["Sorry, I cannot hear you.","سوري، آي كانونت هير يو","عذراً، لا أستطيع سماعك."],
 ["Can you speak louder, please?","كان يو سبيك لاودر، بليز؟","هل يمكنك التحدث بصوت أعلى من فضلك؟"],
 ["Can you speak slowly, please?","كان يو سبيك سلولي، بليز؟","هل يمكنك التحدث ببطء من فضلك؟"],
@@ -923,7 +1136,7 @@ rule_ar:"نستخدمه للعادات والحقائق. التكوين: الف�
 ex:[["I work every day.","أعمل كل يوم."],["She reads a book.","هي تقرأ كتاباً."],["He works in a company.","هو يعمل في شركة."],["They play football on Friday.","هم يلعبون كرة القدم يوم الجمعة."],["The sun rises in the morning.","الشمس تشرق في الصباح."]]},
 {t_en:"2. Past Simple — the past tense",t_ar:"2. الماضي البسيط — زمن الماضي",
 rule_en:"Use it for finished actions. Regular verbs add -ed: worked, watched. Irregular verbs change: go → went, eat → ate, see → saw.",
-rule_ar:"نستخدمه لأفعال انتهت. الأفعال المنتظمة نضيف لها ed-: worked (عمل)، watched (شاهد). الأفعال غير المنتظمة تتغير: go ← went (ذهب)، eat ← ate (أكل)، see ← saw (رأى).",
+rule_ar:"نستخدمه لأفعال انتهت. الأفعال المنتظمة نضيف لها ed-: worked (عمل)، watched (شاهد). الأفعال غير المنتظمة تتغير: go → went (ذهب)، eat → ate (أكل)، see → saw (رأى).",
 ex:[["I worked yesterday.","عملت أمس."],["She watched TV last night.","شاهدت التلفاز الليلة الماضية."],["He went to Cairo.","ذهب إلى القاهرة."],["We ate lunch together.","أكلنا الغداء معاً."],["I saw a good film.","شاهدت فيلماً جيداً."]]},
 {t_en:"3. Future — will",t_ar:"3. المستقبل — will",
 rule_en:"Use will + verb for future plans and promises. It never changes: I will, he will, they will.",
@@ -939,7 +1152,7 @@ rule_ar:"نضيف not بعد الفعل المساعد: I do not work (أنا ل
 ex:[["I do not eat meat.","أنا لا آكل اللحم."],["She does not like coffee.","هي لا تحب القهوة."],["I cannot swim.","لا أستطيع السباحة."],["He will not come tomorrow.","لن يأتي غداً."],["We did not go yesterday.","لم نذهب أمس."]]},
 {t_en:"6. Pronouns",t_ar:"6. الضمائر",
 rule_en:"Subject pronouns: I, you, he, she, it, we, they. Object pronouns: me, you, him, her, it, us, them. Possessive: my, your, his, her, its, our, their.",
-rule_ar:"ضمائر الفاعل: I (أنا)، you (أنت)، he (هو)، she (هي)، it (هو/هي لغير العاقل)، we (نحن)، they (هم). وضمائر المفعول: me (لي/ني)، him (له)، her (لها)، us (لنا)، them (لهم). وضمائر الملكية: my (لي)، your (لك)، his (له)، her (لها)، our (لنا)، their (لهم).",
+rule_ar:"ضمائر الفاعل: I (أنا)، you (أنت)، he (هو)، she (هي)، it (هو/هي لغير العاقل)، we (نحن)، they (هم). وضمائر المفعول: me (لي/ني)، you (أنت/لك)، him (له)، her (لها)، it (هو/هي لغير العاقل)، us (لنا)، them (لهم). وضمائر الملكية: my (لي)، your (لك)، his (له)، her (لها)، its (له/لها لغير العاقل)، our (لنا)، their (لهم).",
 ex:[["I love my family.","أحب عائلتي."],["She helps me.","هي تساعدني."],["This is his book.","هذا كتابه."],["They are our friends.","هم أصدقاؤنا."],["I gave it to her.","أعطيته لها."]]},
 {t_en:"7. Prepositions — in, on, at",t_ar:"7. حروف الجر — in, on, at",
 rule_en:"in = inside a place or a month/year: in Cairo, in May, in 2026. on = on a surface or a day: on the table, on Monday. at = a point in time or a place: at five, at home, at work.",
@@ -949,7 +1162,90 @@ ex:[["I live in Egypt.","أسكن في مصر."],["I was born in 2000.","ولد�
 rule_en:"There is + one thing: There is a book on the table. There are + many things: There are three books. Question: Is there a bank near here?",
 rule_ar:"There is + شيء واحد: There is a book on the table (يوجد كتاب على الطاولة). There are + أشياء كثيرة: There are three books (يوجد ثلاثة كتب). والسؤال: Is there a bank near here? (هل يوجد بنك قريب من هنا؟).",
 ex:[["There is a hotel near here.","يوجد فندق قريب من هنا."],["There are many people here.","يوجد ناس كثيرون هنا."],["Is there a pharmacy near here?","هل توجد صيدلية قريب من هنا؟"],["There is no problem.","لا توجد مشكلة."],["There are two computers in the office.","يوجد جهازا كمبيوتر في المكتب."]]}
+,{t_en:"9. Present Continuous — actions happening now",t_ar:"9. المضارع المستمر — Present Continuous (أنا أفعل الآن)",
+rule_en:"Use it for something happening now or in this period. Form: am / is / are + verb + ing. Example: I am working (I am working now), She is reading (she is reading now). The Present Simple is for habits and facts; the Present Continuous is for what is happening now.",
+rule_ar:"نستخدمه لشيء يحدث الآن أو في هذه الفترة. التكوين: am / is / are + الفعل + ing. مثال: I am working (أنا أعمل الآن)، She is reading (هي تقرأ الآن). الفرق عن المضارع البسيط: البسيط للعادات والحقائق، والمستمر لما يحدث الآن.",
+ex:[["I am studying English now.","أذاكر الإنجليزية الآن."],["She is working at the moment.","هي تعمل في هذه اللحظة."],["They are playing football now.","هم يلعبون كرة القدم الآن."],["He is fixing my computer.","هو يصلّح جهاز الكمبيوتر الخاص بي."],["We are learning new words today.","نتعلم كلمات جديدة اليوم."]]},
+{t_en:"10. Articles — a / an / the",t_ar:"10. أدوات التعريف والتنكير — a / an / the",
+rule_en:"Use a before a singular noun that starts with a consonant sound (a book, a computer), and an before a singular noun that starts with a vowel sound (an apple, an hour). Use the when talking about something specific the listener knows (the book on the table). With general plurals, use no article (Books are useful).",
+rule_ar:"نستخدم a قبل اسم مفرد يبدأ بصوت ساكن (a book, a computer)، وan قبل اسم مفرد يبدأ بصوت متحرك (an apple, an hour). ونستخدم the عندما نتكلم عن شيء محدد يعرفه السامع (the book on the table = الكتاب الذي على الطاولة). وبدون أداة مع الجمع العام (Books are useful = الكتب مفيدة).",
+ex:[["I need a pen.","أحتاج قلماً."],["She eats an egg every day.","هي تأكل بيضة كل يوم."],["The computer is new.","الكمبيوتر جديد. (جهاز محدد نعرفه)"],["I work in the office.","أعمل في المكتب."],["Cats are animals.","القطط حيوانات. (عام، بلا أداة)"]]},
+{t_en:"11. Some / Any — countable and uncountable nouns",t_ar:"11. بعض وأي — some / any + المعدود وغير المعدود",
+rule_en:"Some nouns can be counted (book, computer, egg) and some cannot (water, money, information). Use some in positive sentences (I have some money), and any in negatives and questions (I do not have any money / Do you have any water?). With uncountable nouns use much (negatives and questions) and a lot of (positives): I have a lot of work / I do not have much time.",
+rule_ar:"بعض الأسماء تُعدّ (book, computer, egg) وبعضها لا يُعدّ (water, money, information). نستخدم some في الجمل المثبتة (I have some money)، وany في النفي والسؤال (I do not have any money / Do you have any water?). ومع غير المعدود نستخدم much (للنفي والسؤال) وa lot of (للإثبات): I have a lot of work / I do not have much time.",
+ex:[["I have some books.","عندي بعض الكتب."],["Do you have any questions?","هل عندك أي أسئلة؟"],["I do not have any money.","ليس معي أي مال."],["She has a lot of experience.","عندها خبرة كبيرة."],["We do not have much time.","ليس لدينا وقت كثير."]]},
+{t_en:"12. Can / Can't / Could — ability and requests",t_ar:"12. الاستطاعة والطلب — can / can't / could",
+rule_en:"can + verb (without to) means 'I am able to' or 'it is possible'. It never changes with any subject: I can, he can, they can. Negative: can't or cannot. could is for polite requests or the past: Could you help me, please?",
+rule_ar:"can + الفعل بدون to تعني «أستطيع» أو «يمكن». وهي لا تتغير مع أي فاعل: I can, he can, they can. النفي: can't أو cannot. وcould للطلب المهذب أو للماضي: Could you help me, please? (هل يمكنك مساعدتي من فضلك؟).",
+ex:[["I can speak English.","أستطيع التحدث بالإنجليزية."],["He can fix computers.","هو يستطيع إصلاح أجهزة الكمبيوتر."],["I cannot swim.","لا أستطيع السباحة."],["Can you help me, please?","هل يمكنك مساعدتي من فضلك؟"],["Could you repeat that, please?","هل يمكنك تكرار ذلك من فضلك؟"]]},
+{t_en:"13. Present Perfect — have / has + past participle",t_ar:"13. المضارع التام — Present Perfect (have / has + التصريف الثالث)",
+rule_en:"Use it for an action that happened in the past and has a result in the present, or for an experience in your life. Form: have / has + past participle (worked, gone, seen). Words that go with it: just, already, yet, ever, never. for means 'for a period' and since means 'from a point in time': I have worked here for two years / I have lived here since 2020.",
+rule_ar:"نستخدمه لفعل حدث في الماضي وله أثر في الحاضر، أو لتجربة في حياتك. التكوين: have / has + التصريف الثالث للفعل (worked, gone, seen). كلمات تدل عليه: just (للتو)، already (بالفعل)، yet (بعد)، ever (أبداً/في حياتك)، never (أبداً). وfor تعني «لمدة» وsince تعني «منذ»: I have worked here for two years / I have lived here since 2020.",
+ex:[["I have just finished my work.","أنهيت عملي للتو."],["She has already sent the email.","هي أرسلت الإيميل بالفعل."],["Have you ever visited Cairo?","هل زرت القاهرة في حياتك؟"],["I have worked here for two years.","أعمل هنا منذ سنتين."],["He has lived in Egypt since 2020.","هو يعيش في مصر منذ 2020."]]},
+{t_en:"14. Past Continuous — was / were + verb-ing",t_ar:"14. الماضي المستمر — Past Continuous (was / were + ing)",
+rule_en:"Use it for an action that was in progress at a moment in the past. Form: was / were + verb + ing. It often comes with the Past Simple: the long action in the continuous, and the short action that interrupted it in the Past Simple. Example: I was working when he called.",
+rule_ar:"نستخدمه لفعل كان مستمراً في وقت معين في الماضي. التكوين: was / were + الفعل + ing. وغالباً يأتي مع الماضي البسيط: الفعل الطويل بالمستمر، والفعل القصير الذي قطعه بالماضي البسيط. مثال: I was working when he called (كنت أعمل عندما اتصل هو).",
+ex:[["I was studying at eight o'clock.","كنت أذاكر في الثامنة."],["She was cooking when I arrived.","هي كانت تطبخ عندما وصلت."],["They were playing football yesterday.","هم كانوا يلعبون كرة القدم أمس."],["He was fixing the computer when the power went off.","هو كان يصلّح الكمبيوتر عندما انقطع التيار."],["We were waiting for the bus.","كنا ننتظر الأتوبيس."]]},
+{t_en:"15. Going to vs Will — the future",t_ar:"15. المستقبل بـ going to — والفرق عن will",
+rule_en:"Use going to + verb for a plan decided before, or for something you can see will happen soon: I am going to study tonight (a decision already made). Use will for a decision made at the moment, a promise, or an offer: I will help you (a decision now). Form: am / is / are + going to + verb.",
+rule_ar:"نستخدم going to + الفعل لخطة قررناها من قبل أو لشيء نراه سيحدث قريباً: I am going to study tonight (سأذاكر الليلة — قرار سابق). ونستخدم will لقرار لحظي أو وعد أو عرض: I will help you (سأساعدك — قرار الآن). التكوين: am / is / are + going to + الفعل.",
+ex:[["I am going to learn English this year.","سأتعلم الإنجليزية هذه السنة."],["She is going to travel tomorrow.","هي ستسافر غداً."],["We are going to fix the printer.","سنصلّح الطابعة."],["I will help you now.","سأساعدك الآن."],["It is going to rain.","ستمطر. (نرى الغيوم الآن)"]]},
+{t_en:"16. Comparatives and Superlatives — bigger / the biggest",t_ar:"16. المقارنة — Comparatives and Superlatives (أكبر / الأكبر)",
+rule_en:"For short adjectives add -er to compare two things and -est for the best of all: big → bigger → the biggest; fast → faster → the fastest. For long adjectives use more and most: more important → the most important. than means 'than' after a comparative: This computer is faster than that one. Some adjectives are irregular: good → better → the best; bad → worse → the worst.",
+rule_ar:"للصفات القصيرة نضيف er- للمقارنة بين اثنين وest- للأفضل بين الكل: big → bigger → the biggest؛ fast → faster → the fastest. وللصفات الطويلة نستخدم more وmost: more important → the most important. وكلمة than تعني «من» بعد المقارنة: This computer is faster than that one. وبعض الصفات شاذة: good → better → the best؛ bad → worse → the worst.",
+ex:[["This computer is faster than that one.","هذا الكمبيوتر أسرع من ذاك."],["English is more important than French for my job.","الإنجليزية أهم من الفرنسية لعملي."],["She is the best teacher in the school.","هي أفضل معلمة في المدرسة."],["My new phone is bigger than my old phone.","هاتفي الجديد أكبر من هاتفي القديم."],["Today is worse than yesterday.","اليوم أسوأ من أمس."]]},
+{t_en:"17. Present Perfect Continuous — have / has been + verb-ing",t_ar:"17. المضارع التام المستمر — Present Perfect Continuous",
+rule_en:"Use it for an action that started in the past and is still going on now, with the focus on how long the action itself has lasted. Form: have / has + been + verb + ing. Example: I have been studying for two hours (I started two hours ago and I am still studying). Difference from the Present Perfect Simple: the simple focuses on the result (I have written the report = I wrote it and finished), the continuous focuses on the activity and the duration.",
+rule_ar:"نستخدمه لفعل بدأ في الماضي وما زال مستمراً حتى الآن، مع التركيز على مدة الفعل نفسه. التكوين: have / has + been + الفعل + ing. مثال: I have been studying for two hours (أذاكر منذ ساعتين — وما زلت أذاكر). الفرق عن المضارع التام البسيط: البسيط يركّز على النتيجة (I have written the report = كتبت التقرير وانتهيت)، والمستمر يركّز على النشاط والمدة.",
+ex:[["I have been studying English for two hours.","أذاكر الإنجليزية منذ ساعتين."],["She has been working here since 2023.","هي تعمل هنا منذ 2023."],["They have been waiting for a long time.","هم ينتظرون منذ وقت طويل."],["He has been fixing computers all day.","هو يصلّح أجهزة الكمبيوتر طوال اليوم."],["We have been learning new words every day.","نتعلم كلمات جديدة كل يوم."]]},
+{t_en:"18. Passive Voice — is / are + past participle",t_ar:"18. المبني للمجهول — Passive Voice (is / are + التصريف الثالث)",
+rule_en:"Use it when the doer is not important or not known, and the focus is on the object. Form: am / is / are + past participle. Example: The computer is fixed every week (it does not matter who fixes it). In the past: was / were + past participle: The email was sent yesterday.",
+rule_ar:"نستخدمه عندما يكون الفاعل غير مهم أو غير معروف، ونركّز على المفعول. التكوين: am / is / are + التصريف الثالث للفعل. مثال: The computer is fixed every week (يُصلَّح الكمبيوتر كل أسبوع — لا يهم من يصلّحه). وفي الماضي: was / were + التصريف الثالث: The email was sent yesterday.",
+ex:[["The computer is repaired every month.","يُصلَّح الكمبيوتر كل شهر."],["English is spoken in many countries.","تُتحدَّث الإنجليزية في بلاد كثيرة."],["The email was sent yesterday.","أُرسل الإيميل أمس."],["The printer was fixed this morning.","أُصلحت الطابعة هذا الصباح."],["New computers are installed every year.","تُثبَّت أجهزة كمبيوتر جديدة كل سنة."]]},
+{t_en:"19. First Conditional — If + Present Simple, will",t_ar:"19. الشرط الأول — First Conditional (If + مضارع بسيط، will)",
+rule_en:"Use it for a real, possible situation in the future: if the condition happens, the result will happen. Form: If + Present Simple, will + verb. Example: If you study, you will pass. You can also reverse the two parts: You will pass if you study.",
+rule_ar:"نستخدمه لموقف حقيقي ممكن في المستقبل: إذا حدث الشرط، ستحدث النتيجة. التكوين: If + المضارع البسيط، will + الفعل. مثال: If you study, you will pass (إذا ذاكرت، ستنجح). ويمكن عكس الجملتين: You will pass if you study.",
+ex:[["If you study every day, you will learn fast.","إذا ذاكرت كل يوم، ستتعلم بسرعة."],["If I have time, I will help you.","إذا كان عندي وقت، سأساعدك."],["If the computer does not work, call IT support.","إذا لم يعمل الكمبيوتر، اتصل بالدعم الفني."],["If you save your work, you will not lose it.","إذا حفظت عملك، لن تفقده."],["If it rains, we will stay at home.","إذا أمطرت، سنبقى في البيت."]]},
+{t_en:"20. Used to — a habit in the past",t_ar:"20. العادة في الماضي — used to + الفعل",
+rule_en:"Use used to + verb for a habit or a fact that was true in the past and is not true now. Example: I used to play football (I played football before — I do not play now). Negative: did not use to. Question: Did you use to...? Note: after did the verb goes back to use without d.",
+rule_ar:"نستخدم used to + الفعل لعادة أو حقيقة كانت في الماضي ولم تعد موجودة الآن. مثال: I used to play football (كنت ألعب كرة القدم — ولم أعد ألعب). النفي: did not use to. والسؤال: Did you use to...? — انتبه: بعد did يعود الفعل إلى use بدون d.",
+ex:[["I used to live in a small village.","كنت أسكن في قرية صغيرة."],["She used to work at night.","هي كانت تعمل ليلاً."],["We used to play football every Friday.","كنا نلعب كرة القدم كل جمعة."],["I did not use to speak English.","لم أكن أتحدث الإنجليزية من قبل."],["Did you use to study at this school?","هل كنت تدرس في هذه المدرسة؟"]]}
 ];
+
+
+/* ---------- irregular verbs: 20 common verbs ---------- */
+/* format: [base, past simple, past participle, Arabic meaning] */
+const IRREGULAR=[
+["go","went","gone","يذهب"],
+["eat","ate","eaten","يأكل"],
+["see","saw","seen","يرى"],
+["come","came","come","يأتي"],
+["take","took","taken","يأخذ"],
+["give","gave","given","يعطي"],
+["write","wrote","written","يكتب"],
+["speak","spoke","spoken","يتحدث"],
+["read","read","read","يقرأ"],
+["buy","bought","bought","يشتري"],
+["bring","brought","brought","يُحضر"],
+["think","thought","thought","يفكر"],
+["find","found","found","يجد"],
+["make","made","made","يصنع"],
+["do","did","done","يفعل"],
+["have","had","had","يملك / لديه"],
+["say","said","said","يقول"],
+["get","got","got","يحصل على"],
+["leave","left","left","يغادر / يترك"],
+["send","sent","sent","يرسل"]
+];
+function renderIrregular(){
+  const box=document.getElementById('irregBox');
+  if(!box)return;
+  box.innerHTML='<div class="card"><h3>'+t('📋 Common Irregular Verbs — Memorize Them As They Are','📋 الأفعال غير المنتظمة الشائعة — احفظها كما هي')+'</h3>'+
+    '<p class="lead">'+t('These verbs do not add -ed in the past; each has its own form to memorize.','هذه الأفعال لا تضيف ed- في الماضي؛ لها شكل خاص يجب حفظه.')+'</p>'+
+    '<table><thead><tr><th>'+t('Verb','الفعل')+'</th><th>'+t('Past Simple','الماضي')+'</th><th>'+t('Past Participle','التصريف الثالث')+'</th><th>'+t('Meaning','المعنى')+'</th></tr></thead><tbody>'+
+    IRREGULAR.map(v=>'<tr><td><span class="en">'+esc(v[0])+'</span></td><td><span class="en">'+esc(v[1])+'</span></td><td><span class="en">'+esc(v[2])+'</span></td><td>'+esc(v[3])+'</td></tr>').join('')+
+    '</tbody></table></div>';
+}
 
 /* ---------- IT & work English: 100+ sentences, 5 groups ---------- */
 const WORK={
@@ -1005,7 +1301,7 @@ const WORK={
 ["Please try it now.","بليز تراي إت ناو","جرّب الآن من فضلك."],
 ["It should work now.","إت شود وورك ناو","يجب أن يعمل الآن."],
 ["I changed your password.","آي تشينجد يور باسوورد","غيّرت كلمة المرور الخاصة بك."],
-["Your new password is 1234.","يور نيو باسوورد إز وَن تو ثري فور","كلمة المرور الجديدة هي 1234."],
+["Your new password is 1234.","يور نيو باسوورد إز وَن تو ثري فور","كلمة المرور الجديدة هي 1234.",["⚠️ Training example only — never say a real password aloud or write it in a message.","⚠️ هذا مثال للتدريب فقط — كلمة المرور الحقيقية لا تُقال بصوت عالٍ ولا تُكتب في رسالة أبداً."]],
 ["Please change your password later.","بليز تشينج يور باسوورد ليتر","غيّر كلمة المرور لاحقاً من فضلك."],
 ["I installed the new program.","آي إنستولد ذا نيو بروجرام","ثبّت البرنامج الجديد."],
 ["I removed the virus.","آي ريموڤد ذا ڤايرس","أزلت الفيروس."],
@@ -1060,8 +1356,18 @@ const WORK={
 ["Why do you want this job?","واي دو يو وونت ذِس جوب؟","لماذا تريد هذه الوظيفة؟"],
 ["I want to learn and grow.","آي وونت تو ليرن أند جرو","أريد أن أتعلم وأنمو."],
 ["What is your expected salary?","وَت إز يور إكسبيكتد سالاري؟","ما الراتب المتوقع لك؟"],
-["I expect fifteen thousand pounds.","آي إكسبيكت فيفتين ثاوزند باوندز","أتوقع خمسة عشر ألف جنيه."],
+["I expect fifteen thousand Egyptian pounds.","آي إكسبيكت فيفتين ثاوزند إيجيبشن باوندز","أتوقع خمسة عشر ألف جنيه مصري."],
 ["Thank you for this opportunity.","ثانك يو فور ذِس أبورتشونيتي","شكراً على هذه الفرصة."],
+["I am looking for a job in IT support.","آي آم لوكينج فور أ جوب إن آي تي سبورت","أبحث عن وظيفة في الدعم الفني."],
+["I have a bachelor's degree in Business Information Systems.","آي هاڤ أ باتشلرز ديجري إن بيزنس إنفورميشن سيستمز","لديّ بكالوريوس نظم معلومات الأعمال."],
+["I completed courses in networking.","آي كومبليتد كورسِز إن نتوركينج","أكملت دورات في الشبكات."],
+["I can work under pressure.","آي كان وورك أندر برِشر","أستطيع العمل تحت الضغط."],
+["I am ready for an interview.","آي آم رِدي فور آن إنترڤيو","أنا جاهز للمقابلة."],
+["What are the working hours?","وَت آر ذا ووركينج أورز؟","ما ساعات العمل؟"],
+["When can I start?","وِن كان آي ستارت؟","متى يمكنني البدء؟"],
+["Thank you for your time.","ثانك يو فور يور تايم","شكراً على وقتك."],
+["I look forward to hearing from you.","آي لوك فورورد تو هيرينج فروم يو","أتطلع لسماع ردك."],
+["I am available to work shifts, including nights.","آي آم أڤيلابل تو وورك شيفتس، إنكلودينج نايتس","أنا متاح للعمل في الشيفتات، بما فيها الليلية."],
 ],
 };
 
@@ -1101,10 +1407,10 @@ const I18N={
 " (فورتي فايف). احفظ العشرات (20، 30، 40...) وبعدها ركّب أي رقم.":". Memorize the tens (20, 30, 40...) then build any number.",
 "أيام الأسبوع والشهور":"Days of the Week and Months","أيام الأسبوع":"Days of the Week","شهور السنة":"Months of the Year",
 "التحية والتعارف — أول جمل ليك":"Greetings and Introducing Yourself — Your First Sentences",
-"📖 بنك الكلمات — 300 كلمة مهمة":"📖 Word Bank — 300 Important Words","أهم 300 كلمة في الإنجليزي اليومي، متقسمة 6 مجموعات. كل كلمة معاها معناها بالعربي، ونطقها بحروف عربية، وجملة عليها — احفظ 10 كلمات كل يوم.":"The 300 most important everyday English words, in 6 groups. Every word comes with its meaning, Arabic-letter pronunciation, and an example sentence — learn 10 words a day.",
-"💬 الجمل الكاملة — 200+ جملة من الحياة":"💬 Full Sentences — 200+ Everyday Sentences","مش كلمات لوحدها — جمل كاملة تقولها في مواقف حقيقية. كل جملة معاها ترجمتها ونطقها بحروف عربية، وزرار سماعة تسمع بيه النطق.":"Not single words — full sentences for real situations. Every sentence comes with its translation, Arabic-letter pronunciation, and a speaker button to hear it.",
-"📏 القواعد — من الصفر وببساطة":"📏 Grammar — From Zero, Simply","كل قاعدة مشروحة بالعربي بأمثلة قصيرة. متقلقش من المصطلحات — اقرأ المثال، وكرر الجمل بصوت عالي.":"Every rule is explained simply, with short examples. Do not worry about the terms — read the example and repeat the sentences out loud.",
-"💼 إنجليزي الشغل والدعم الفني — 100+ جملة":"💼 Work and IT Support English — 100+ Sentences","جمل جاهزة لمجال عمرو: دعم فني، تليفون، إيميل، ومقابلة شغل — كل جملة بترجمتها ونطقها.":"Ready-made sentences for Amr's field: IT support, phone, email, and job interviews — every sentence with its translation and pronunciation.",
+"📖 بنك الكلمات — 321 كلمة مهمة":"📖 Word Bank — 321 Important Words","أهم 321 كلمة في الإنجليزي اليومي، متقسمة 7 مجموعات. كل كلمة معاها معناها بالعربي، ونطقها بحروف عربية، وجملة عليها — احفظ 10 كلمات كل يوم.":"The 321 most important everyday English words, in 7 groups. Every word comes with its meaning, Arabic-letter pronunciation, and an example sentence — learn 10 words a day.",
+"💬 الجمل الكاملة — 210 جملة من الحياة":"💬 Full Sentences — 210 Everyday Sentences","مش كلمات لوحدها — جمل كاملة تقولها في مواقف حقيقية. كل جملة معاها ترجمتها ونطقها بحروف عربية، وزرار سماعة تسمع بيه النطق.":"Not single words — full sentences for real situations. Every sentence comes with its translation, Arabic-letter pronunciation, and a speaker button to hear it.",
+"📏 القواعد — من الصفر وببساطة":"📏 Grammar — From Zero, Simply","20 قاعدة مشروحة بالعربي بأمثلة قصيرة — من المبتدئ إلى المتقدم. متقلقش من المصطلحات — اقرأ المثال، وكرر الجمل بصوت عالي.":"20 rules explained simply, with short examples — from beginner to advanced. Do not worry about the terms — read the example and repeat the sentences out loud.",
+"💼 إنجليزي الشغل والدعم الفني — 110 جملة":"💼 Work and IT Support English — 110 Sentences","جمل جاهزة لمجال عمرو: دعم فني، تليفون، إيميل، ومقابلة شغل — كل جملة بترجمتها ونطقها.":"Ready-made sentences for Amr's field: IT support, phone, email, and job interviews — every sentence with its translation and pronunciation.",
 "✏️ تدرّب كل يوم":"✏️ Practice Every Day","درس يومي 10 جمل، واختبارين، وشاشة مراجعة في الآخر بتوريك سؤالك وإجابتك والإجابة الصح.":"A daily lesson of 10 sentences, two quizzes, and a review screen at the end showing your question, your answer, and the correct answer.",
 "📅 درس اليوم — 10 جمل":"📅 Today's Lesson — 10 Sentences","درس جديد كل يوم من جمل الموقع، بالترتيب.":"A new lesson every day from the site's sentences, in order.",
 "عرض درس اليوم":"Show Today's Lesson","✔️ خلصت الدرس":"✔️ Lesson Done",
@@ -1125,7 +1431,10 @@ const I18N={
 "البوابة الرئيسية":"Main Portal","كل التطبيقات والمواقع في مكان واحد.":"All apps and sites in one place.",
 "افتح البوابة ←":"Open the Portal →",
 "تعلّم الإنجليزية من الصفر — موقع مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.":"Learn English from Zero — a free website that runs in the browser, no server, no subscription.",
-"عشرات":"Tens","0–20":"0–20"
+"عشرات":"Tens","0–20":"0–20",
+"قاعدة نحوية بأمثلة":"grammar rules with examples",
+"• تطبيقات":"• Apps",
+"تعلم CCNA":"Learn CCNA","البحث عن شغل":"Find a Job","شؤون الموظفين":"HR & Personnel","أدوات مجانية":"Free Tools","الملف الشخصي":"My Profile","متجر التطبيقات":"Apps Store","تعلم الإنجليزية":"Learn English","بوابة التطبيقات":"Apps Portal"
 };
 const I18N_R={};Object.keys(I18N).forEach(k=>{I18N_R[I18N[k]]=k;});
 function toggleLang(){
@@ -1135,15 +1444,16 @@ function toggleLang(){
   document.getElementById('langBtn').textContent=LANG==='en'?'عربي':'English';
   document.getElementById('themeBtn').textContent=LANG==='en'?'🌙 Dark':'🌙 ليلي';
   applyI18n();
-  renderZero();renderWords();renderSentences();renderGrammar();renderWork();renderDaily();renderSpeak();
+  renderZero();renderWords();renderSentences();renderGrammar();renderIrregular();renderWork();renderDaily();renderSpeak();
   try{localStorage.setItem('eng-lang',LANG)}catch(e){}
+  try{if(window.amrStatsRender)window.amrStatsRender();}catch(e){}
 }
 
 /* ---------- renderers (language-aware) ---------- */
 let curWordTopic=Object.keys(WORDS)[0],curSentTopic=Object.keys(SENTENCES)[0],curWorkTopic=Object.keys(WORK)[0];
 function renderWords(){
   const tabs=Object.keys(WORDS);
-  document.getElementById('wordTabs').innerHTML=tabs.map(tp=>'<button class="btn'+(tp===curWordTopic?' active':'')+'" type="button" onclick="curWordTopic='+JSON.stringify(tp)+';renderWords()">'+tp+'</button>').join('');
+  document.getElementById('wordTabs').innerHTML=tabs.map(tp=>'<button class="btn'+(tp===curWordTopic?' active':'')+'" type="button" onclick=\'curWordTopic='+jq(tp)+';renderWords()\'>'+tp+'</button>').join('');
   const list=WORDS[curWordTopic];
   document.getElementById('wordBox').innerHTML='<p class="lead">'+list.length+' '+(LANG==='en'?'words':'كلمة')+'</p>'+list.map(w=>{
     let h='<div class="wordrow"><span><span class="en">'+esc(w[0])+'</span>'+speakBtn(w[0]);
@@ -1160,12 +1470,14 @@ function sentRows(list){
     if(LANG==='ar')h+=' <span class="pron">('+esc(s[1])+')</span>';
     h+='</span>';
     if(LANG==='ar')h+='<span>'+esc(s[2])+'</span>';
-    return h+'</div>';
+    h+='</div>';
+    if(s[3])h+='<div class="note">'+esc(LANG==='en'?s[3][0]:s[3][1])+'</div>';
+    return h;
   }).join('');
 }
 function renderSentences(){
   const tabs=Object.keys(SENTENCES);
-  document.getElementById('sentTabs').innerHTML=tabs.map(tp=>'<button class="btn'+(tp===curSentTopic?' active':'')+'" type="button" onclick="curSentTopic='+JSON.stringify(tp)+';renderSentences()">'+tp+'</button>').join('');
+  document.getElementById('sentTabs').innerHTML=tabs.map(tp=>'<button class="btn'+(tp===curSentTopic?' active':'')+'" type="button" onclick=\'curSentTopic='+jq(tp)+';renderSentences()\'>'+tp+'</button>').join('');
   document.getElementById('sentBox').innerHTML='<p class="lead">'+SENTENCES[curSentTopic].length+' '+(LANG==='en'?'sentences':'جملة')+'</p>'+sentRows(SENTENCES[curSentTopic]);
 }
 function renderGrammar(){
@@ -1177,7 +1489,7 @@ function renderGrammar(){
 }
 function renderWork(){
   const tabs=Object.keys(WORK);
-  document.getElementById('workTabs').innerHTML=tabs.map(tp=>'<button class="btn'+(tp===curWorkTopic?' active':'')+'" type="button" onclick="curWorkTopic='+JSON.stringify(tp)+';renderWork()">'+tp+'</button>').join('');
+  document.getElementById('workTabs').innerHTML=tabs.map(tp=>'<button class="btn'+(tp===curWorkTopic?' active':'')+'" type="button" onclick=\'curWorkTopic='+jq(tp)+';renderWork()\'>'+tp+'</button>').join('');
   document.getElementById('workBox').innerHTML='<p class="lead">'+WORK[curWorkTopic].length+' '+(LANG==='en'?'sentences':'جملة')+'</p>'+sentRows(WORK[curWorkTopic]);
 }
 
@@ -1226,7 +1538,7 @@ function showVQ(){
   const pool=shuffle(Object.keys(WORDS).flatMap(k=>WORDS[k])).filter(x=>x[askEn?0:1]!==right);
   const opts=shuffle([right].concat(pool.slice(0,3).map(x=>x[askEn?0:1])));
   box.innerHTML='<p class="quiz-q">'+t('Question','سؤال')+' '+(vqIdx+1)+' / '+vqQs.length+': '+t('What is the meaning of','ما معنى')+' <span class="en">'+esc(qText)+'</span>؟</p>'+
-    opts.map(o=>'<button type="button" class="opt" onclick="answerVQ('+JSON.stringify(o)+','+JSON.stringify(right)+','+JSON.stringify(qText)+',this)">'+esc(o)+'</button>').join('')+'<div id="vqExplain"></div>';
+    opts.map(o=>'<button type="button" class="opt" onclick=\'answerVQ('+jq(o)+','+jq(right)+','+jq(qText)+',this)\'>'+esc(o)+'</button>').join('')+'<div id="vqExplain"></div>';
 }
 function answerVQ(picked,right,q,btn){
   const ok=picked===right;
@@ -1258,7 +1570,7 @@ function showSQ(){
   const pool=shuffle(allSentences()).filter(x=>x[askEn?2:0]!==right);
   const opts=shuffle([right].concat(pool.slice(0,3).map(x=>x[askEn?2:0])));
   box.innerHTML='<p class="quiz-q">'+t('Question','سؤال')+' '+(sqIdx+1)+' / '+sqQs.length+': '+t('Choose the correct translation of','اختر الترجمة الصح لـ')+' <span class="en">'+esc(qText)+'</span></p>'+
-    opts.map(o=>'<button type="button" class="opt" onclick="answerSQ('+JSON.stringify(o)+','+JSON.stringify(right)+','+JSON.stringify(qText)+',this)">'+esc(o)+'</button>').join('')+'<div id="sqExplain"></div>';
+    opts.map(o=>'<button type="button" class="opt" onclick=\'answerSQ('+jq(o)+','+jq(right)+','+jq(qText)+',this)\'>'+esc(o)+'</button>').join('')+'<div id="sqExplain"></div>';
 }
 function answerSQ(picked,right,q,btn){
   const ok=picked===right;
@@ -1305,8 +1617,443 @@ root.setAttribute('dir',LANG==='ar'?'rtl':'ltr');
 document.getElementById('langBtn').textContent=LANG==='en'?'عربي':'English';
 document.getElementById('themeBtn').textContent=LANG==='en'?'🌙 Dark':'🌙 ليلي';
 applyI18n();
-renderProg();renderZero();renderWords();renderSentences();renderGrammar();renderWork();renderDaily();renderSpeak();
+renderProg();renderZero();renderWords();renderSentences();renderGrammar();renderIrregular();renderWork();renderDaily();renderSpeak();
 document.getElementById('langBtn').addEventListener('click',toggleLang);
+</script>
+<script>
+/* Firebase config — Amr Mahdey Apps (stats only; loaded on demand by the Amr Stats snippet). */
+var FB_CONFIG = {apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7'};
+</script>
+<script>
+/* ============ Amr Mahdey Stats — anonymous visit counter + dashboard ============
+   CANONICAL SNIPPET v2 — inline this whole block into every app and site file.
+   Worker replaces englishsite and ar only ('en' for apps, 'ar' for sites).
+   App IDs: nettools | hub | hr | cvbuilder | english | portal |
+            ccna | cvsite | jobsearch | hrpersonnel | freetools | portfolio |
+            appsstore | englishsite
+   LAYOUT (v2): matches the preview mockup "معاينة لوحة الإحصائيات"
+   (artifact m-yn-lwh-l-hsy-yt) — navy/gold, Arabic RTL: 4 cards
+   (total visits / today's visits / unique visitors / regions count),
+   bar chart (last 7 days), regions list with relative bars, regions-in-Egypt
+   block, per-app breakdown, age-brackets section in its natural empty state
+   with explanation. Mockup numbers were illustrative only; this dashboard
+   shows REAL data from the counter below — never invented numbers.
+   HONEST DEFINITIONS (do not change):
+   - Total / today's visits: cloud totals when readable, else local loads.
+   - Unique visitors: UNIQUE DEVICES TODAY from the cloud day document
+     (the counter dedupes one device once per day per app). Local-only the
+     card shows "–" + the uniqueNeedCloud note — a local count cannot know
+     other devices. Never show local loads as "unique visitors".
+   - Regions count: number of distinct timezones seen (approximate regions).
+     Region is an APPROXIMATION from device timezone + language — labelled
+     as such, never an exact country.
+   - Regions-in-Egypt: only the Cairo-timezone count can be shown; a
+     governorate breakdown is NOT available from timezone data (note says so).
+   - Age: NEVER collected, NEVER invented. The age section shows the 5
+     brackets with empty bars + the explanation note until Firebase Analytics
+     reports brackets (only once traffic is high enough).
+   RULES (do not break):
+   - ZERO network at page load. No fetch, no script injection, no console
+     output of any kind at load. Counting is local-only at load.
+   - Cloud (Firestore) + Firebase Analytics load ONLY on first user
+     interaction (pointerdown / keydown / scroll, once per load) or when the
+     Stats panel / Account panel opens. On a blocked network that attempt
+     costs 1 console error (Chromium logs any failed fetch — round-32
+     precedent, same as the Account panel); in production (online visitors)
+     it costs nothing. Never attempt twice in one load.
+   - Anonymous only: no IP, no identifiers, no personal data.
+   - All failures silent (try/catch everywhere, no console.* calls).
+   - localStorage key: amr-stats-v1 (shared per origin across all apps/sites).
+   - Firestore (only when reachable AND the stats rules are applied in the
+     console): stats-v1/{appId} {totalVisits, regions, updatedAt} and
+     stats-v1/{appId}/days/{YYYY-MM-DD} {visits, regions}. Cloud counts one
+     device once per day per app (local dedupe flag). If the rules are not
+     applied yet, writes are denied silently and the dashboard stays local.
+   - Firebase Analytics: only if FB_CONFIG.measurementId is set (Amr enables
+     Analytics in the console and gives the ID). Otherwise the dashboard
+     shows the analyticsOff note. No measurementId => no analytics fetch.
+   ========================================================================== */
+(function () {
+  var APP_ID = 'englishsite';
+  var DEFAULT_LANG = 'ar';
+  var LS_KEY = 'amr-stats-v1';
+  var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  var cloudAttempted = false, cloudReady = false, analyticsDone = false;
+  var memFallback = null;
+  var cloudCache = null, cloudWeekCache = null;
+
+  var STRINGS = {
+    ar: { statsTitle: 'الإحصائيات', totalVisits: 'إجمالي الزيارات', todayVisits: 'زيارات اليوم', uniqueVisitors: 'زوار مميزون', regionsCount: 'عدد المناطق', daysVisited: 'أيام الزيارة', region: 'المنطقة (تقريبية)', thisDevice: 'هذا الجهاز', allDevices: 'كل الأجهزة', last7Days: 'زيارات آخر 7 أيام', ageTitle: 'الفئات العمرية', egyptRegions: 'مناطق في مصر', cairoLabel: 'القاهرة (توقيت)', egyptNote: 'التفصيل حسب المحافظة غير متاح — توقيت الجهاز وحده لا يحدد المحافظة.', uniqueNeedCloud: 'تظهر مع بيانات السحابة.', cloudUnavailable: 'بيانات السحابة غير متاحة حالياً — تُعرض بيانات هذا الجهاز فقط.', analyticsOff: 'تحليلات Firebase غير مفعّلة بعد — فعّل Analytics من الكونسول وأضف measurementId.', ageNote: 'الفئات العمرية (18-24، 25-34...) تأتي من Firebase Analytics فقط عندما يكون عدد الزوار كبيراً بما يكفي، وستكون فارغة في البداية. لا نعرف سن أي زائر.', refresh: 'تحديث من السحابة', noVisitsYet: 'لا توجد زيارات مسجلة بعد على هذا الجهاز.', visits: 'زيارة', cloudNote: 'العدّاد السحابي يعدّ جهازاً واحداً مرة واحدة في اليوم لكل تطبيق.' },
+    en: { statsTitle: 'Statistics', totalVisits: 'Total visits', todayVisits: "Today's visits", uniqueVisitors: 'Unique visitors', regionsCount: 'Regions', daysVisited: 'Days visited', region: 'Region (approximate)', thisDevice: 'This device', allDevices: 'All devices', last7Days: 'Visits — last 7 days', ageTitle: 'Age brackets', egyptRegions: 'Regions in Egypt', cairoLabel: 'Cairo (timezone)', egyptNote: 'Breakdown by governorate is not available — device timezone alone does not identify the governorate.', uniqueNeedCloud: 'Shown with cloud data.', cloudUnavailable: 'Cloud data unavailable right now — showing this device only.', analyticsOff: 'Firebase Analytics is not enabled yet — enable Analytics in the console and add the measurementId.', ageNote: 'Age brackets (18-24, 25-34...) come from Firebase Analytics only once traffic is high enough, and will be empty at first. We never know any visitor\'s age.', refresh: 'Refresh from cloud', noVisitsYet: 'No visits recorded on this device yet.', visits: 'visits', cloudNote: 'The cloud counter counts one device once per day per app.' },
+    fr: { statsTitle: 'Statistiques', totalVisits: 'Visites totales', todayVisits: 'Visites du jour', uniqueVisitors: 'Visiteurs uniques', regionsCount: 'Régions', daysVisited: 'Jours visités', region: 'Région (approximative)', thisDevice: 'Cet appareil', allDevices: 'Tous les appareils', last7Days: 'Visites — 7 derniers jours', ageTitle: 'Tranches d\'âge', egyptRegions: 'Régions en Égypte', cairoLabel: 'Le Caire (fuseau horaire)', egyptNote: 'Le détail par gouvernorat n\'est pas disponible — le fuseau horaire seul ne l\'identifie pas.', uniqueNeedCloud: 'Affiché avec les données cloud.', cloudUnavailable: 'Données cloud indisponibles — cet appareil uniquement.', analyticsOff: 'Firebase Analytics n\'est pas encore activé — activez Analytics dans la console et ajoutez le measurementId.', ageNote: 'Les tranches d\'âge (18-24, 25-34...) proviennent de Firebase Analytics uniquement lorsque le trafic est suffisant, et seront vides au début. Nous ne connaissons l\'âge d\'aucun visiteur.', refresh: 'Actualiser depuis le cloud', noVisitsYet: 'Aucune visite enregistrée sur cet appareil.', visits: 'visites', cloudNote: 'Le compteur cloud compte un appareil une fois par jour par application.' },
+    it: { statsTitle: 'Statistiche', totalVisits: 'Visite totali', todayVisits: 'Visite di oggi', uniqueVisitors: 'Visitatori unici', regionsCount: 'Regioni', daysVisited: 'Giorni visitati', region: 'Regione (approssimativa)', thisDevice: 'Questo dispositivo', allDevices: 'Tutti i dispositivi', last7Days: 'Visite — ultimi 7 giorni', ageTitle: 'Fasce d\'età', egyptRegions: 'Regioni in Egitto', cairoLabel: 'Il Cairo (fuso orario)', egyptNote: 'Il dettaglio per governatorato non è disponibile — il fuso orario da solo non lo identifica.', uniqueNeedCloud: 'Mostrato con i dati cloud.', cloudUnavailable: 'Dati cloud non disponibili — solo questo dispositivo.', analyticsOff: 'Firebase Analytics non è ancora attivo — attivalo dalla console e aggiungi il measurementId.', ageNote: 'Le fasce d\'età (18-24, 25-34...) provengono da Firebase Analytics solo quando il traffico è sufficiente, e all\'inizio saranno vuote. Non conosciamo l\'età di nessun visitatore.', refresh: 'Aggiorna dal cloud', noVisitsYet: 'Nessuna visita registrata su questo dispositivo.', visits: 'visite', cloudNote: 'Il contatore cloud conta un dispositivo una volta al giorno per app.' },
+    es: { statsTitle: 'Estadísticas', totalVisits: 'Visitas totales', todayVisits: 'Visitas de hoy', uniqueVisitors: 'Visitantes únicos', regionsCount: 'Regiones', daysVisited: 'Días visitados', region: 'Región (aproximada)', thisDevice: 'Este dispositivo', allDevices: 'Todos los dispositivos', last7Days: 'Visitas — últimos 7 días', ageTitle: 'Grupos de edad', egyptRegions: 'Regiones en Egipto', cairoLabel: 'El Cairo (zona horaria)', egyptNote: 'El desglose por gobernación no está disponible — la zona horaria por sí sola no la identifica.', uniqueNeedCloud: 'Se muestra con los datos en la nube.', cloudUnavailable: 'Datos en la nube no disponibles — solo este dispositivo.', analyticsOff: 'Firebase Analytics aún no está activado — actívalo en la consola y añade el measurementId.', ageNote: 'Los grupos de edad (18-24, 25-34...) provienen de Firebase Analytics solo cuando el tráfico es suficiente, y estarán vacíos al principio. Nunca conocemos la edad de ningún visitante.', refresh: 'Actualizar desde la nube', noVisitsYet: 'Aún no hay visitas registradas en este dispositivo.', visits: 'visitas', cloudNote: 'El contador en la nube cuenta un dispositivo una vez al día por aplicación.' },
+    de: { statsTitle: 'Statistiken', totalVisits: 'Besuche gesamt', todayVisits: 'Besuche heute', uniqueVisitors: 'Einzelbesucher', regionsCount: 'Regionen', daysVisited: 'Besuchte Tage', region: 'Region (ungefähr)', thisDevice: 'Dieses Gerät', allDevices: 'Alle Geräte', last7Days: 'Besuche — letzte 7 Tage', ageTitle: 'Altersgruppen', egyptRegions: 'Regionen in Ägypten', cairoLabel: 'Kairo (Zeitzone)', egyptNote: 'Aufschlüsselung nach Gouvernorat nicht verfügbar — die Zeitzone allein identifiziert es nicht.', uniqueNeedCloud: 'Wird mit Cloud-Daten angezeigt.', cloudUnavailable: 'Cloud-Daten derzeit nicht verfügbar — nur dieses Gerät.', analyticsOff: 'Firebase Analytics ist noch nicht aktiviert — aktiviere Analytics in der Konsole und füge die measurementId hinzu.', ageNote: 'Altersgruppen (18-24, 25-34...) stammen nur aus Firebase Analytics, sobald der Traffic hoch genug ist, und sind anfangs leer. Wir kennen das Alter keines Besuchers.', refresh: 'Aus der Cloud aktualisieren', noVisitsYet: 'Noch keine Besuche auf diesem Gerät.', visits: 'Besuche', cloudNote: 'Der Cloud-Zähler zählt ein Gerät einmal pro Tag pro App.' },
+    tr: { statsTitle: 'İstatistikler', totalVisits: 'Toplam ziyaret', todayVisits: 'Bugünkü ziyaretler', uniqueVisitors: 'Benzersiz ziyaretçi', regionsCount: 'Bölgeler', daysVisited: 'Ziyaret edilen günler', region: 'Bölge (yaklaşık)', thisDevice: 'Bu cihaz', allDevices: 'Tüm cihazlar', last7Days: 'Ziyaretler — son 7 gün', ageTitle: 'Yaş aralıkları', egyptRegions: 'Mısır\'daki bölgeler', cairoLabel: 'Kahire (saat dilimi)', egyptNote: 'İllere göre ayrım mevcut değil — cihaz saat dilimi tek başına ili belirlemez.', uniqueNeedCloud: 'Bulut verileriyle gösterilir.', cloudUnavailable: 'Bulut verileri şu anda yok — yalnızca bu cihaz.', analyticsOff: 'Firebase Analytics henüz etkin değil — konsoldan Analytics\'i etkinleştirip measurementId ekleyin.', ageNote: 'Yaş aralıkları (18-24, 25-34...) yalnızca trafik yeterli olduğunda Firebase Analytics\'ten gelir ve başlangıçta boş olur. Hiçbir ziyaretçinin yaşını bilmiyoruz.', refresh: 'Buluttan yenile', noVisitsYet: 'Bu cihazda henüz ziyaret kaydedilmedi.', visits: 'ziyaret', cloudNote: 'Bulut sayacı, uygulama başına günde bir kez bir cihaz sayar.' }
+  };
+  var AGE_BRACKETS = ['18-24', '25-34', '35-44', '45-54', '55+'];
+  var APP_NAMES = { nettools: 'NetTools', hub: 'Job Hunt Hub', hr: 'HR', cvbuilder: 'CV Builder', english: 'English', portal: 'Portal', ccna: 'CCNA', cvsite: 'CV Builder site', jobsearch: 'Job Search', hrpersonnel: 'HR Personnel', freetools: 'Free Tools', portfolio: 'Portfolio', appsstore: 'Apps Store', englishsite: 'English Learn' };
+  var APP_IDS = ['nettools', 'hub', 'hr', 'cvbuilder', 'english', 'portal', 'ccna', 'cvsite', 'jobsearch', 'hrpersonnel', 'freetools', 'portfolio', 'appsstore', 'englishsite'];
+
+  function lang() {
+    try {
+      var l = localStorage.getItem('amr-lang-v1') || document.documentElement.lang || DEFAULT_LANG || 'ar';
+      l = String(l).toLowerCase().slice(0, 2);
+      return STRINGS[l] ? l : (DEFAULT_LANG === 'ar' ? 'ar' : 'en');
+    } catch (e) { return DEFAULT_LANG === 'ar' ? 'ar' : 'en'; }
+  }
+  function t(k) { var l = lang(); return (STRINGS[l] && STRINGS[l][k]) || STRINGS.en[k] || STRINGS.ar[k] || k; }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function todayStr() { try { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } catch (e) { return 'unknown'; } }
+  function lastNDays(n) {
+    var out = [];
+    try {
+      var d = new Date();
+      for (var i = n - 1; i >= 0; i--) {
+        var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i);
+        out.push(x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2));
+      }
+    } catch (e) {}
+    return out;
+  }
+  function regionInfo() {
+    var tz = 'unknown', lg = 'unknown';
+    try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'unknown'; } catch (e) {}
+    try { lg = navigator.language || 'unknown'; } catch (e) {}
+    return { tz: tz, lang: lg, key: String(tz).replace(/[^A-Za-z0-9]/g, '_') };
+  }
+
+  function loadStore() {
+    try { var raw = localStorage.getItem(LS_KEY); if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') return o; } } catch (e) {}
+    if (memFallback) return memFallback;
+    memFallback = { apps: {}, cloud: {} };
+    return memFallback;
+  }
+  function saveStore(o) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) { memFallback = o; }
+  }
+  function appStore(o) {
+    if (!o.apps) o.apps = {};
+    if (!o.apps[APP_ID]) o.apps[APP_ID] = { total: 0, days: {}, regions: {} };
+    var a = o.apps[APP_ID];
+    if (typeof a.total !== 'number') a.total = 0;
+    if (!a.days) a.days = {};
+    if (!a.regions) a.regions = {};
+    return a;
+  }
+
+  /* Local counting — runs at load, no network. */
+  function recordLoad() {
+    try {
+      var o = loadStore(), a = appStore(o), r = regionInfo(), d = todayStr();
+      a.total += 1;
+      a.days[d] = (a.days[d] || 0) + 1;
+      a.regions[r.tz] = (a.regions[r.tz] || 0) + 1;
+      saveStore(o);
+    } catch (e) {}
+  }
+
+  function localStats() {
+    try {
+      var o = loadStore(), a = appStore(o), d = todayStr();
+      var days = Object.keys(a.days || {}).length;
+      var regions = [];
+      for (var k in a.regions) regions.push([k, a.regions[k]]);
+      regions.sort(function (x, y) { return y[1] - x[1]; });
+      return { total: a.total || 0, today: (a.days[d] || 0), days: days, regions: regions, daysMap: a.days || {} };
+    } catch (e) { return { total: 0, today: 0, days: 0, regions: [], daysMap: {} }; }
+  }
+
+  /* ---------- Cloud (on demand only) ---------- */
+  function fbConfig() {
+    try {
+      if (typeof FB_CONFIG !== 'undefined' && FB_CONFIG && FB_CONFIG.projectId) return FB_CONFIG;
+    } catch (e) {}
+    return { apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7' };
+  }
+  function measurementId() { try { var c = fbConfig(); return c.measurementId || ''; } catch (e) { return ''; } }
+
+  function loadScript(src, next) {
+    try {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { next(true); };
+      s.onerror = function () { next(false); };
+      document.head.appendChild(s);
+    } catch (e) { next(false); }
+  }
+  function ensureFirebase(done) {
+    try {
+      if (typeof firebase !== 'undefined' && firebase && firebase.apps && firebase.apps.length) { done(true); return; }
+      if (typeof fbLoadCloud === 'function') { try { fbLoadCloud(function (ok) { done(!!ok); }); return; } catch (e) {} }
+      /* Own minimal loader (files without fbLoadCloud): probe first so a
+         blocked network fails silently without creating <script> tags. */
+      var sig = (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(5000) : undefined;
+      var cfg = fbConfig();
+      fetch(SDK + 'firebase-app-compat.js', { method: 'GET', mode: 'no-cors', signal: sig }).then(function () {
+        loadScript(SDK + 'firebase-app-compat.js', function (ok1) {
+          if (!ok1) { done(false); return; }
+          loadScript(SDK + 'firebase-auth-compat.js', function (ok2) {
+            if (!ok2) { done(false); return; }
+            loadScript(SDK + 'firebase-firestore-compat.js', function (ok3) {
+              if (!ok3) { done(false); return; }
+              try {
+                if (!firebase.apps.length) firebase.initializeApp(cfg);
+                if (typeof fbInit === 'function') { try { fbInit(); } catch (e) {} }
+                done(true);
+              } catch (e) { done(false); }
+            });
+          });
+        });
+      }).catch(function () { done(false); });
+    } catch (e) { done(false); }
+  }
+  function ensureAnalytics() {
+    if (analyticsDone) return;
+    analyticsDone = true;
+    try {
+      if (!measurementId()) return;
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) return;
+      if (typeof firebase.analytics === 'function') {
+        try { firebase.analytics(); firebase.analytics().logEvent('page_view', { app: APP_ID }); } catch (e) {}
+        return;
+      }
+      loadScript(SDK + 'firebase-analytics-compat.js', function (ok) {
+        try { if (ok && typeof firebase.analytics === 'function') { firebase.analytics(); firebase.analytics().logEvent('page_view', { app: APP_ID }); } } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
+  function syncCloudVisit() {
+    try {
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) return;
+      var o = loadStore();
+      if (!o.cloud) o.cloud = {};
+      var d = todayStr();
+      if (o.cloud[APP_ID] === d) return; /* already counted this device today */
+      var db = firebase.firestore();
+      var inc = firebase.firestore.FieldValue.increment(1);
+      var ts = firebase.firestore.FieldValue.serverTimestamp();
+      var r = regionInfo();
+      var rollup = { totalVisits: inc, updatedAt: ts };
+      rollup['regions.' + r.key] = inc;
+      var day = { visits: inc };
+      day['regions.' + r.key] = inc;
+      var b = db.batch();
+      b.set(db.collection('stats-v1').doc(APP_ID), rollup, { merge: true });
+      b.set(db.collection('stats-v1').doc(APP_ID).collection('days').doc(d), day, { merge: true });
+      b.commit().then(function () {
+        try { o.cloud[APP_ID] = d; saveStore(o); } catch (e) {}
+        try { renderAll(); } catch (e) {}
+      }).catch(function () { /* rules not applied / offline: stay local-only, silent */ });
+    } catch (e) {}
+  }
+
+  function readCloud(cb) {
+    try {
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) { cb(null); return; }
+      var db = firebase.firestore();
+      var d = todayStr();
+      db.collection('stats-v1').doc(APP_ID).get().then(function (snap) {
+        var roll = snap && snap.exists ? snap.data() : null;
+        db.collection('stats-v1').doc(APP_ID).collection('days').doc(d).get().then(function (dsnap) {
+          var day = dsnap && dsnap.exists ? dsnap.data() : null;
+          cb({ total: roll && typeof roll.totalVisits === 'number' ? roll.totalVisits : 0, today: day && typeof day.visits === 'number' ? day.visits : 0, regions: roll && roll.regions ? roll.regions : {}, hasData: !!(roll || day) });
+        }).catch(function () { cb(roll ? { total: roll.totalVisits || 0, today: 0, regions: roll.regions || {}, hasData: true } : null); });
+      }).catch(function () { cb(null); });
+    } catch (e) { cb(null); }
+  }
+  function readCloudWeek(cb) {
+    try {
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) { cb(null); return; }
+      var db = firebase.firestore();
+      var days = lastNDays(7);
+      var col = db.collection('stats-v1').doc(APP_ID).collection('days');
+      var jobs = days.map(function (dd) { return col.doc(dd).get(); });
+      Promise.all(jobs).then(function (snaps) {
+        var vals = [], any = false;
+        for (var i = 0; i < snaps.length; i++) {
+          var v = 0;
+          try { if (snaps[i] && snaps[i].exists && typeof snaps[i].data().visits === 'number') { v = snaps[i].data().visits; any = true; } } catch (e) {}
+          vals.push(v);
+        }
+        cb(any ? { days: days, values: vals } : null);
+      }).catch(function () { cb(null); });
+    } catch (e) { cb(null); }
+  }
+
+  function cloudNow() {
+    if (cloudAttempted) { try { renderAll(); } catch (e) {} return; }
+    cloudAttempted = true;
+    try {
+      ensureFirebase(function (ok) {
+        try {
+          if (ok) {
+            cloudReady = true; ensureAnalytics(); syncCloudVisit();
+            readCloud(function (c) { try { cloudCache = c; renderAll(); } catch (e) {} });
+            readCloudWeek(function (w) { try { cloudWeekCache = w; renderAll(); } catch (e) {} });
+          } else { try { renderAll(); } catch (e) {} }
+        } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
+  /* ---------- Dashboard rendering (mockup layout) ---------- */
+  function statCard(label, val, sub) {
+    return '<div class="amr-stats-card"><div class="amr-stats-num">' + esc(val) + '</div><div class="amr-stats-lbl">' + esc(label) + '</div>' + (sub ? '<div class="amr-stats-sub">' + esc(sub) + '</div>' : '') + '</div>';
+  }
+  function barRows(items, maxVal) {
+    /* items: [[label, value]] — relative bars, value labels. */
+    if (!items || !items.length) return '<p class="amr-stats-empty">' + esc(t('noVisitsYet')) + '</p>';
+    var max = maxVal || 0;
+    for (var i = 0; i < items.length; i++) if (items[i][1] > max) max = items[i][1];
+    if (max <= 0) max = 1;
+    var h = '<ul class="amr-stats-bars">';
+    for (var j = 0; j < items.length; j++) {
+      var w = Math.round((items[j][1] / max) * 100);
+      h += '<li><span class="amr-stats-bar-lbl">' + esc(items[j][0]) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:' + w + '%"></span></span><b>' + items[j][1] + '</b></li>';
+    }
+    return h + '</ul>';
+  }
+  function chartHtml(L) {
+    var days = lastNDays(7);
+    var vals = [], srcLocal = true;
+    if (cloudWeekCache && cloudWeekCache.values) { vals = cloudWeekCache.values; srcLocal = false; }
+    else { for (var i = 0; i < days.length; i++) vals.push((L.daysMap[days[i]] || 0)); }
+    var max = 0;
+    for (var j = 0; j < vals.length; j++) if (vals[j] > max) max = vals[j];
+    if (max <= 0) max = 1;
+    var h = '<h4>' + esc(t('last7Days')) + ' <span class="amr-stats-sub">(' + esc(srcLocal ? t('thisDevice') : t('allDevices')) + ')</span></h4><div class="amr-stats-chart">';
+    for (var k = 0; k < days.length; k++) {
+      var pct = Math.round((vals[k] / max) * 100);
+      h += '<div class="amr-stats-chart-col"><span class="amr-stats-chart-val">' + vals[k] + '</span><span class="amr-stats-chart-bar" style="height:' + Math.max(pct, 2) + '%"></span><span class="amr-stats-chart-lbl">' + esc(days[k].slice(5)) + '</span></div>';
+    }
+    return h + '</div>';
+  }
+  function ageHtml() {
+    var h = '<h4>' + esc(t('ageTitle')) + '</h4><ul class="amr-stats-agebars">';
+    for (var i = 0; i < AGE_BRACKETS.length; i++) {
+      h += '<li><span class="amr-stats-bar-lbl">' + esc(AGE_BRACKETS[i]) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:0%"></span></span><b>–</b></li>';
+    }
+    return h + '</ul><p class="amr-stats-age">' + esc(t('ageNote')) + '</p>';
+  }
+  function egyptHtml(regions) {
+    var cairo = 0;
+    for (var i = 0; i < regions.length; i++) if (regions[i][0] === 'Africa/Cairo') cairo = regions[i][1];
+    if (!cairo) return '';
+    return '<h4>' + esc(t('egyptRegions')) + '</h4><ul class="amr-stats-bars"><li><span class="amr-stats-bar-lbl">' + esc(t('cairoLabel')) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:100%"></span></span><b>' + cairo + '</b></li></ul><p class="amr-stats-note">' + esc(t('egyptNote')) + '</p>';
+  }
+  function perAppHtml(store) {
+    var h = '<ul class="amr-stats-bars">';
+    for (var i = 0; i < APP_IDS.length; i++) {
+      var a = store.apps && store.apps[APP_IDS[i]];
+      h += '<li><span class="amr-stats-bar-lbl">' + esc(APP_NAMES[APP_IDS[i]] || APP_IDS[i]) + '</span><b>' + (a ? (a.total || 0) : 0) + ' ' + esc(t('visits')) + '</b></li>';
+    }
+    return h + '</ul>';
+  }
+  function cloudRegionsObj(obj) {
+    var out = [];
+    try { for (var k in obj) out.push([k.replace(/_/g, '/'), obj[k]]); } catch (e) {}
+    out.sort(function (x, y) { return y[1] - x[1]; });
+    return out.slice(0, 5);
+  }
+  function renderInto(el) {
+    try {
+      if (!el) return;
+      var L = localStats();
+      var store = loadStore();
+      var mid = measurementId();
+      var c = cloudCache;
+      var total = (c && c.hasData) ? c.total : L.total;
+      var today = (c && c.hasData) ? c.today : L.today;
+      var unique = (c && c.hasData) ? c.today : '–';
+      var regions = (c && c.hasData && c.regions) ? cloudRegionsObj(c.regions) : L.regions.slice(0, 5);
+      var regionCount = (c && c.hasData && c.regions) ? Object.keys(c.regions).length : L.regions.length;
+      var src = (c && c.hasData) ? t('allDevices') : t('thisDevice');
+
+      var h = '<div class="amr-stats" dir="auto">';
+      h += '<h3 class="amr-stats-title">' + esc(t('statsTitle')) + '</h3>';
+      h += '<p class="amr-stats-daysline">' + esc(t('daysVisited')) + ': <b>' + L.days + '</b> · ' + esc(src) + '</p>';
+      h += '<div class="amr-stats-cards">';
+      h += statCard(t('totalVisits'), total, src);
+      h += statCard(t('todayVisits'), today, src);
+      h += statCard(t('uniqueVisitors'), unique, (c && c.hasData) ? '' : t('uniqueNeedCloud'));
+      h += statCard(t('regionsCount'), regionCount, '');
+      h += '</div>';
+      h += chartHtml(L);
+      h += '<h4>' + esc(t('region')) + '</h4>' + barRows(regions);
+      h += egyptHtml(regions);
+      h += '<h4>' + esc(APP_NAMES[APP_ID] || APP_ID) + ' — ' + esc(t('statsTitle')) + '</h4>' + perAppHtml(store);
+      h += ageHtml();
+      h += '<div class="amr-stats-cloud" data-amr-stats-cloud>';
+      if (!cloudReady) h += '<p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>';
+      else h += '<p class="amr-stats-note">' + esc(t('cloudNote')) + '</p>';
+      h += '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
+      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
+      h += '</div>';
+      el.innerHTML = h;
+      var btn = el.querySelector('[data-amr-stats-refresh]');
+      if (btn) btn.addEventListener('click', function () { try { cloudNow(); } catch (e) {} });
+    } catch (e) {}
+  }
+  function renderAggregate(el) {
+    try {
+      var store = loadStore();
+      var mid = measurementId();
+      var tot = 0, tod = 0, d = todayStr();
+      for (var k in (store.apps || {})) { tot += (store.apps[k].total || 0); tod += ((store.apps[k].days && store.apps[k].days[d]) || 0); }
+      var h = '<div class="amr-stats" dir="auto"><h3 class="amr-stats-title">' + esc(t('statsTitle')) + '</h3>';
+      h += '<div class="amr-stats-cards">'
+        + statCard(t('totalVisits'), tot, t('thisDevice'))
+        + statCard(t('todayVisits'), tod, t('thisDevice'))
+        + statCard(t('uniqueVisitors'), '–', t('uniqueNeedCloud'))
+        + statCard(t('regionsCount'), countRegions(store), '')
+        + '</div>';
+      h += '<h4>' + esc(t('statsTitle')) + '</h4>' + perAppHtml(store);
+      h += ageHtml();
+      h += '<div class="amr-stats-cloud" data-amr-stats-cloud><p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>'
+        + '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
+      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
+      h += '</div>';
+      el.innerHTML = h;
+      var btn = el.querySelector('[data-amr-stats-refresh]');
+      if (btn) btn.addEventListener('click', function () { try { cloudNow(); } catch (e) {} });
+    } catch (e) {}
+    function countRegions(s) { var seen = {}; try { for (var k in (s.apps || {})) { var r = s.apps[k].regions || {}; for (var z in r) seen[z] = 1; } } catch (e) {} var n = 0; for (var q in seen) n++; return n; }
+  }
+  function renderAll() {
+    try {
+      var els = document.querySelectorAll('[data-amr-stats]');
+      for (var i = 0; i < els.length; i++) renderInto(els[i]);
+      var aggs = document.querySelectorAll('[data-amr-stats-all]');
+      for (var j = 0; j < aggs.length; j++) renderAggregate(aggs[j]);
+    } catch (e) {}
+  }
+
+  /* Init: record the visit locally, render any stats containers, arm the
+     one-time first-interaction cloud trigger. No network here. */
+  try { recordLoad(); } catch (e) {}
+  try {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { try { renderAll(); } catch (e) {} });
+    } else { renderAll(); }
+  } catch (e) {}
+  try {
+    var armed = false;
+    var arm = function () {
+      if (armed) return; armed = true;
+      try { cloudNow(); } catch (e) {}
+    };
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('pointerdown', arm, { once: true, passive: true });
+      window.addEventListener('keydown', arm, { once: true });
+      window.addEventListener('scroll', arm, { once: true, passive: true });
+    }
+    window.amrStatsCloudNow = function () { try { cloudNow(); } catch (e) {} };
+    window.amrStatsRender = function () { try { renderAll(); } catch (e) {} };
+    window.amrStatsAppId = APP_ID;
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
