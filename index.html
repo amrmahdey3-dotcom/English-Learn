@@ -329,6 +329,21 @@ p:has(> .en){direction:ltr;unicode-bidi:isolate}
 .speak.speaking{outline:3px solid #B97F06;outline-offset:1px}
 html[data-theme="dark"] .speak.speaking{outline-color:#FFD666}
 
+
+/* Table gridlines, compact mobile header, inline-link tap area */
+:root{--line-grid:#6B82A1;--hdrH:164px}
+html[data-theme="dark"]{--line-grid:#6B8DB5}
+th,td{border-color:var(--line-grid)}
+section[id],.v2-step,#v2StepBox,#v2PlaceBox{scroll-margin-top:calc(var(--hdrH) + 12px)}
+main p a:not(.btn),main li a:not(.btn),main td a:not(.btn),.note a,.lead a,footer p a{padding-block:10px}
+@media(max-width:640px){
+  .topbar{padding:8px 0;gap:8px;flex-wrap:wrap}
+  .topbar .brand{font-size:1.05rem;min-width:0;flex:1 1 130px;line-height:1.25}
+  .topbar .btn{padding:6px 8px}
+  .topbar nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline-start:0;padding-bottom:2px}
+  .topbar nav::-webkit-scrollbar{display:none}
+  .topbar nav a{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:8px 10px}
+}
 </style>
 </head>
 <body>
@@ -3604,6 +3619,14 @@ var FB_CONFIG = {apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 
     window.amrStatsAppId = APP_ID;
   } catch (e) {}
 })();
+</script>
+
+<script>
+/* Keep anchor clearance in sync with the sticky header height. */
+(function(){function setH(){var h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdrH',h.getBoundingClientRect().height+'px');}
+setH();window.addEventListener('resize',setH);window.addEventListener('load',setH);
+new MutationObserver(setH).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir','data-theme']});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setH);})();
 </script>
 </body>
 </html>
