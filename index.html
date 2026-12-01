@@ -6,6 +6,14 @@
 <title>Learn English from Zero — Amr Mahdey</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1B33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23FFD666' font-family='sans-serif' font-weight='bold'%3E%D9%85%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Free website to learn English from zero: the alphabet and numbers, 321 words, 210 sentences, 20 grammar rules, work and IT support English, and daily practice.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Learn English from Zero — Amr Mahdey">
+<meta property="og:description" content="Free website to learn English from zero: the alphabet and numbers, 321 words, 210 sentences, 20 grammar rules, work and IT support English, and daily practice.">
+<meta property="og:image" content="https://amrmahdey3-dotcom.github.io/apps/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://amrmahdey3-dotcom.github.io/apps/og-image.png">
 <script>try{var _k='amr-lang-v1',_l=localStorage.getItem(_k);if(!_l){_l=localStorage.getItem('eng-lang');if(_l){try{localStorage.setItem(_k,_l);}catch(e){}}}_l=_l||'en';if(['ar','en','fr','it','es','de','tr'].indexOf(_l)<0)_l='en';document.documentElement.lang=_l;document.documentElement.dir=_l==='ar'?'rtl':'ltr';}catch(e){document.documentElement.lang='en';document.documentElement.dir='ltr';}</script>
 <style>
 :root{
@@ -239,7 +247,16 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
 .amr-stats-bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--brand,#1F4E8C),var(--gold-500,#E9B949))}
 .amr-stats-daysline{font-size:.92rem;color:var(--muted,#5B6B7C);margin:0 0 10px}
 .amr-stats-sub{font-size:.82rem;color:var(--muted,#5B6B7C);font-weight:400}
+/* --- ERRORS-FIX item 23 (2026-11-30): 44px minimum touch targets, scoped to tappable controls only (NOT inline text links in paragraphs) --- */
+button,.btn,a.btn,nav a,.topbar a,.topbar button,#langMenu button,.lang-wrap button,a.card,.chip,.amui-xnav a,.amui-xnav button,.amui-xnav-brand,.amui-xfoot-links a{min-height:44px}
+a.btn{display:inline-block}
+.amui-xfoot-links a{display:inline-flex;align-items:center}
+#themeBtn{min-height:44px}
+@media(max-width:760px){.topbar{padding-inline:8px}}
+#themeBtn,#langBtn{display:inline-flex;align-items:center;gap:6px}
+#themeBtn svg,#langBtn svg,#themeIcon svg{width:16px;height:16px;flex:none}
 </style>
+<style>@media(pointer:coarse){button,.btn{min-height:44px!important;min-width:44px!important}a.btn{display:inline-flex;align-items:center;justify-content:center}}@media(max-width:1100px){.topbar{padding-inline:16px}}</style>
 </head>
 <body>
 <header>
@@ -254,8 +271,8 @@ html[data-theme="dark"] .amr-stats-age{color:var(--gold-text,#FFD666)}
       <a href="#practice">تدرّب</a>
       <a href="#ref">مرجعي</a>
     </nav>
-    <button class="btn" id="themeBtn" type="button">🌙 ليلي</button>
-    <div class="lang-wrap"><button class="btn primary" id="langBtn" type="button" aria-label="Language" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">🌐 <span id="langLabel">English</span></button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
+    <button class="btn" id="themeBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Dark mode</span></button>
+    <div class="lang-wrap"><button class="btn primary" id="langBtn" type="button" aria-label="Language" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span id="langLabel">English</span></button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
   </div>
 </header>
 
@@ -1448,10 +1465,11 @@ function applyLang(newLang){
   try{localStorage.removeItem('eng-lang');}catch(e){}
   try{if(window.amrStatsRender)window.amrStatsRender();}catch(e){}
 }
+var AMUI_MOON='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';var AMUI_SUN='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 function updateThemeBtn(){
   const b=document.getElementById('themeBtn');if(!b)return;
   const dark=root.getAttribute('data-theme')==='dark';
-  b.textContent=dark?t('☀️ Light','☀️ نهاري'):t('🌙 Dark','🌙 ليلي');
+  b.innerHTML=(dark?AMUI_SUN:AMUI_MOON)+'<span>'+(dark?t('Light mode','وضع فاتح'):t('Dark mode','وضع داكن'))+'</span>';
 }
 /* --- language menu (portal ROUND22-LANG-MENU v1 pattern) --- */
 function langMenuItems(){return Array.prototype.slice.call(document.querySelectorAll('#langMenu [role="menuitemradio"]'));}
@@ -1500,8 +1518,8 @@ document.addEventListener('keydown',function(ev){
 const I18N={
 "الإنجليزية مع عمرو":"English with Amr",
 "من الصفر":"From Zero","الكلمات":"Words","الجمل":"Sentences","القواعد":"Grammar","إنجليزي الشغل":"Work English","تدرّب":"Practice","مرجعي":"My Reference",
-"🌙 ليلي":"🌙 Dark",
-"☀️ نهاري":"☀️ Light",
+"وضع داكن":"Dark mode",
+"وضع فاتح":"Light mode",
 "تعلّم":"Learn","الإنجليزية من الصفر":"English from Zero","— بالعربي، خطوة خطوة":"— step by step",
 "موقع مجاني بالكامل، من غير تسجيل ومن غير فلوس. معمول للي ميعرفش أي حاجة في الإنجليزي خالص: هتبدأ من الحروف، وتوصل إنك تتكلم جمل كاملة في الشغل والحياة — وكل حاجة هنا مرجع ترجع له في أي وقت. الموقع بالإنجليزي افتراضياً، وقائمة اللغة فوق تتيح لك التبديل إلى العربية أو أي لغة أخرى.":"A completely free website, no sign-up, no fees. Made for people who know nothing about English: you start from the alphabet and reach full sentences for work and life — and everything here is a reference you can return to anytime. The site is in English by default, and the language menu above lets you switch to Arabic or any other language.",
 "ابدأ من الصفر ←":"Start from Zero →","تدرّب اليوم":"Practice Today",
@@ -1567,8 +1585,8 @@ fr:{
 "Work English":"Anglais du travail",
 "Practice":"Pratique",
 "My Reference":"Ma référence",
-"🌙 Dark":"🌙 Sombre",
-"☀️ Light":"☀️ Clair",
+"Dark mode":"Sombre",
+"Light mode":"Clair",
 "Learn":"Apprendre",
 "English from Zero":"L'anglais à partir de zéro",
 "— step by step":"— étape par étape",
@@ -1643,8 +1661,8 @@ it:{
 "Work English":"Inglese per il lavoro",
 "Practice":"Pratica",
 "My Reference":"Il mio riferimento",
-"🌙 Dark":"🌙 Scuro",
-"☀️ Light":"☀️ Chiaro",
+"Dark mode":"Scuro",
+"Light mode":"Chiaro",
 "Learn":"Impara",
 "English from Zero":"Inglese da zero",
 "— step by step":"— passo dopo passo",
@@ -1719,8 +1737,8 @@ es:{
 "Work English":"Inglés para el trabajo",
 "Practice":"Práctica",
 "My Reference":"Mi referencia",
-"🌙 Dark":"🌙 Oscuro",
-"☀️ Light":"☀️ Claro",
+"Dark mode":"Oscuro",
+"Light mode":"Claro",
 "Learn":"Aprender",
 "English from Zero":"Inglés desde cero",
 "— step by step":"— paso a paso",
@@ -1795,8 +1813,8 @@ de:{
 "Work English":"Englisch für die Arbeit",
 "Practice":"Üben",
 "My Reference":"Meine Referenz",
-"🌙 Dark":"🌙 Dunkel",
-"☀️ Light":"☀️ Hell",
+"Dark mode":"Dunkel",
+"Light mode":"Hell",
 "Learn":"Lernen",
 "English from Zero":"Englisch von Grund auf",
 "— step by step":"— Schritt für Schritt",
@@ -1871,8 +1889,8 @@ tr:{
 "Work English":"İş İngilizcesi",
 "Practice":"Alıştırma",
 "My Reference":"Kaynağım",
-"🌙 Dark":"🌙 Koyu",
-"☀️ Light":"☀️ Açık",
+"Dark mode":"Koyu",
+"Light mode":"Açık",
 "Learn":"Öğren",
 "English from Zero":"Sıfırdan İngilizce",
 "— step by step":"— adım adım",
