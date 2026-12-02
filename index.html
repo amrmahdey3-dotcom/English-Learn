@@ -1743,7 +1743,7 @@ function pass(dict){
     n.nodeValue=v;
   });
 }
-function safeRender(fn,boxId){try{fn();}catch(e){var b=boxId&&document.getElementById(boxId);if(b)b.innerHTML=boxFallback();}}
+function safeRender(fn,boxId){try{fn();var b=boxId&&document.getElementById(boxId);if(b)b.dataset.rendered='1';}catch(e){var b=boxId&&document.getElementById(boxId);if(b)b.innerHTML=boxFallback();}}
 function boxFallback(){
   return '<div class="note">'+L('المحتوى ما ظهرش. دوس إعادة المحاولة، ولو المشكلة فضلت حدّث الصفحة.','This content did not appear. Tap retry, and if it stays, refresh the page.')+
     ' <button class="btn" type="button" onclick="applyLang(LANG)">'+L('إعادة المحاولة','Retry')+'</button></div>';
@@ -1751,7 +1751,9 @@ function boxFallback(){
 function ensureBoxes(){
   ['alphaBox','wordBox','sentBox','grammarBox','workBox','v2LadderBox','v2BadgeBox','v2CefrBox'].forEach(function(id){
     var b=document.getElementById(id);
-    if(b&&!b.innerHTML.trim())b.innerHTML=boxFallback();
+    if(!b||b.dataset.rendered)return; /* rendered boxes may be empty by design (level-gated) */
+    var t=b.textContent.trim();
+    if(!t||t.indexOf('جارٍ التحميل')===0)b.innerHTML=boxFallback();
   });
 }
 window.addEventListener('error',function(){setTimeout(ensureBoxes,50);});
@@ -2783,6 +2785,7 @@ function v2RenderCefr(){
 function v2RenderPlacementResult(){
   var box=$('v2PlaceBox');if(!box||!v2State.placement||!v2State.placement.done)return;
   var pl=v2State.placement,rec=pl.recommended,step=v2Step(rec);
+  if(!pl.cefr){pl.cefr=v2PlacementCEFR(pl.pct||0);v2SaveState();} /* backfill CEFR for placements saved before CEFR output existed */
   var opts=V2_STEPS.map(function(s){return '<option value="'+s.n+'"'+(s.n===rec?' selected':'')+'>'+L('خطوة','Step')+' '+s.n+' — '+esc(L(s.ar,s.en))+'</option>';}).join('');
   box.innerHTML='<p class="v2-score">'+L('نتيجتك','Your score')+': '+pl.pct+'%</p>'+
     '<p class="v2-cefr-result">'+L('مستواك حسب CEFR','Your CEFR level')+': <b>'+pl.cefr+'</b> '+cefrChip(pl.cefr)+'</p>'+cefrPlacementNote(pl.cefr)+
