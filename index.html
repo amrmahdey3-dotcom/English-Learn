@@ -560,6 +560,7 @@ section[id]{scroll-margin-top:170px}
 .amr-lang-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(min-width:900px){header .brand-mark{width:64px;height:64px}}
 </style>
+<style>html,body{overflow-anchor:none}</style>
 </head>
 <body>
 <div id="pinOverlay" hidden>
@@ -1933,28 +1934,47 @@ function elApplyChromeLang(){
   try{if(typeof window.amrStatsRender==='function')window.amrStatsRender();}catch(e){}
   try{if(typeof fbRenderAccount==='function')fbRenderAccount();}catch(e){}
 }
+function amrKeepScroll(fn){var y=window.scrollY;fn();var live=true;var fix=function(){if(live&&window.scrollY!==y)window.scrollTo({top:y,behavior:'instant'});};var stop=function(){live=false;};addEventListener('wheel',stop,{once:true,passive:true});addEventListener('touchmove',stop,{once:true,passive:true});requestAnimationFrame(function(){requestAnimationFrame(fix);});setTimeout(fix,350);setTimeout(fix,900);setTimeout(fix,1500);setTimeout(function(){removeEventListener('wheel',stop);removeEventListener('touchmove',stop);},1550);}
 function elSetLang(l){
-  chromeLang=EL_LANG_NAMES[l]?l:'en';
-  LANG=chromeLang==='ar'?'ar':'en';
-  try{localStorage.setItem(EL_LANG_KEY,chromeLang);}catch(e){}
-  elApplyChromeLang();
-  elApplyContentLang();
+  amrKeepScroll(function(){
+    chromeLang=EL_LANG_NAMES[l]?l:'en';
+    LANG=chromeLang==='ar'?'ar':'en';
+    try{localStorage.setItem(EL_LANG_KEY,chromeLang);}catch(e){}
+    elApplyChromeLang();
+    elApplyContentLang();
+  });
 }
 function elToggleLangMenu(ev){
   if(ev)ev.stopPropagation();
   var m=$('elLangMenu');if(!m)return;
-  m.hidden=!m.hidden;
-  var b=$('elLangBtn');if(b)b.setAttribute('aria-expanded',String(!m.hidden));
-  if(!m.hidden){
-    m.style.left='';m.style.right='';
-    var r=m.getBoundingClientRect();
-    if(r.left<8){m.style.left='0';m.style.right='auto';}
-    else if(r.right>window.innerWidth-8){m.style.right='0';m.style.left='auto';}
-  }
+  amrKeepScroll(function(){
+    m.hidden=!m.hidden;
+    var b=$('elLangBtn');if(b)b.setAttribute('aria-expanded',String(!m.hidden));
+    if(!m.hidden){
+      m.style.left='';m.style.right='';
+      var r=m.getBoundingClientRect();
+      if(r.left<8){m.style.left='0';m.style.right='auto';}
+      else if(r.right>window.innerWidth-8){m.style.right='0';m.style.left='auto';}
+      var its=m.querySelectorAll('button');
+      for(var i=0;i<its.length;i++){if((its[i].getAttribute('onclick')||'').indexOf("'"+chromeLang+"'")>-1){its[i].focus({preventScroll:true});break;}}
+    }
+  });
 }
 document.addEventListener('click',function(ev){
   var m=$('elLangMenu');
   if(m&&!m.hidden&&!(ev.target.closest&&ev.target.closest('.lang-menu'))){m.hidden=true;}
+});
+document.addEventListener('keydown',function(ev){
+  var m=$('elLangMenu');if(!m||m.hidden)return;
+  if(ev.key==='Escape'){ev.preventDefault();m.hidden=true;var b=$('elLangBtn');if(b){b.setAttribute('aria-expanded','false');b.focus({preventScroll:true});}return;}
+  if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
+    ev.preventDefault();
+    var items=m.querySelectorAll('button');if(!items.length)return;
+    var idx=-1;for(var i=0;i<items.length;i++){if(items[i]===document.activeElement)idx=i;}
+    if(idx<0)idx=(ev.key==='ArrowDown')?-1:0;
+    var next=(ev.key==='ArrowDown')?(idx+1)%items.length:(idx-1+items.length)%items.length;
+    items[next].focus({preventScroll:true});
+  }
 });
 
 /* ---------- content language flip (عربي button): flips EVERYTHING ---------- */
@@ -2592,13 +2612,14 @@ function fbCollectLocal(){
   }catch(e){}
   return out;
 }
+var fbWantScroll=false;
 function fbSetStatus(key){
   try{
     var el=$('fbStatus');
     if(!el)return;
     el.textContent=fbT(key);
     el.style.display='block';
-    el.scrollIntoView({block:'nearest',behavior:'smooth'});
+    if(fbWantScroll){fbWantScroll=false;el.scrollIntoView({block:'center',behavior:'smooth'});}
   }catch(e){}
 }
 function fbSetSyncInfo(){
@@ -2650,6 +2671,7 @@ function fbInit(){
   }catch(e){FB_APP=null;FB_AUTH=null;FB_DB=null;return false;}
 }
 function fbSignInGoogle(){
+  fbWantScroll=true;
   if(!fbAvailable()){elFbLoadCloud(function(ok){if(ok){try{fbSignInGoogle();}catch(e){}}else{fbSetStatus('cloudOff');}});return;}
   fbSetStatus('syncing');
   try{
@@ -2658,6 +2680,7 @@ function fbSignInGoogle(){
   }catch(e){fbHandleError(e);}
 }
 function fbSignInEmail(){
+  fbWantScroll=true;
   var em=$('fbEmail'),pw=$('fbPass');
   var email=em?em.value.trim():'',pass=pw?pw.value:'';
   if(!email){fbSetStatus('needEmail');if(em){em.setAttribute('aria-invalid','true');em.focus();}return;}
@@ -2667,6 +2690,7 @@ function fbSignInEmail(){
   try{FB_AUTH.signInWithEmailAndPassword(email,pass).catch(function(e){fbHandleError(e);});}catch(e){fbHandleError(e);}
 }
 function fbSignUpEmail(){
+  fbWantScroll=true;
   var em=$('fbEmail'),pw=$('fbPass');
   var email=em?em.value.trim():'',pass=pw?pw.value:'';
   if(!email){fbSetStatus('needEmail');if(em){em.setAttribute('aria-invalid','true');em.focus();}return;}
@@ -2676,6 +2700,7 @@ function fbSignUpEmail(){
   try{FB_AUTH.createUserWithEmailAndPassword(email,pass).catch(function(e){fbHandleError(e);});}catch(e){fbHandleError(e);}
 }
 function fbSignOut(){
+  fbWantScroll=true;
   if(!fbAvailable()){elFbLoadCloud(function(ok){if(ok){try{fbSignOut();}catch(e){}}else{fbSetStatus('cloudOff');}});return;}
   try{FB_AUTH.signOut().catch(function(e){fbHandleError(e);});}catch(e){fbHandleError(e);}
   /* Local data is never touched by sign-out. */
@@ -2759,6 +2784,7 @@ function fbAutoSync(){
   }).catch(function(e){fbHandleError(e);});
 }
 function fbSyncNow(){
+  fbWantScroll=true;
   if(!fbAvailable()){elFbLoadCloud(function(ok){if(ok){try{fbSyncNow();}catch(e){}}else{fbSetStatus('cloudOff');}});return;}
   var user=fbCurrentUser();
   if(!user){fbSetStatus('cloudOff');return;}
@@ -2766,6 +2792,7 @@ function fbSyncNow(){
   fbUpload(user).then(function(){fbSetStatus('synced');}).catch(function(e){fbHandleError(e);});
 }
 function fbRestore(btn){
+  fbWantScroll=true;
   if(!fbAvailable()){elFbLoadCloud(function(ok){if(ok){try{fbRestore(btn);}catch(e){}}else{fbSetStatus('cloudOff');}});return;}
   var user=fbCurrentUser();
   if(!user){fbSetStatus('cloudOff');return;}
@@ -4003,7 +4030,7 @@ x.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9998;display:fle
 [['cvbExportDocx','Word (.docx)','Word (.docx)'],['cvbPrint','PDF / طباعة','Print / PDF']].forEach(function(a){var k=D.createElement('button');
 k.type='button';k.className='btn gold';k.style.flex='1';k.textContent=ar()?a[1]:a[2];k.onclick=function(){W[a[0]]()};x.appendChild(k)});
 D.body.appendChild(x);D.body.style.paddingBottom='64px'}
-D.addEventListener('click',function(ev){var b=ev.target.closest('button,.btn');if(!b)return;last=b;lt=Date.now();
+D.addEventListener('click',function(ev){var b=ev.target.closest('button,.btn');if(!b)return;if(b.closest('#langBtn,#cvbLangBtn,#elLangBtn,#langMenu,#cvbLangMenu,#elLangMenu,#flipBtn,.amr-theme-switch'))return;last=b;lt=Date.now();
 seen=[];mo&&mo.disconnect();clearTimeout(T);
 D.querySelectorAll('.ferr,.fmsg:not([style*=fixed])').forEach(function(x){x.remove()});
 D.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid')});
@@ -4028,6 +4055,6 @@ if(t)return go(t);
 if(!v.length&&!D.querySelector('.fmsg:not([style*=fixed])')&&b.closest('.panel,section,form'))toast(ar()?'لم يتغير شيء. راجع الحقول.':'Nothing changed. Check the fields.')
 },350)},true)})();
 </script>
-<script>/* xnav: keep the current-page pill fully in view (2026-12-06). */ (function(){function show(){var row=document.querySelector('.amui-xnav-row');if(!row)return;var act=row.querySelector('[aria-current="page"]');if(!act)return;var rr=row.getBoundingClientRect(),ar=act.getBoundingClientRect();if(ar.left<rr.left||ar.right>rr.right)act.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});} show();setTimeout(show,700);new MutationObserver(function(){show();setTimeout(show,350);}).observe(document.documentElement,{attributes:true,attributeFilter:['dir','lang']});addEventListener('resize',show);})();</script>
+<script>/* xnav: keep the current-page pill fully in view (2026-12-06). */ (function(){function show(){var row=document.querySelector('.amui-xnav-row');if(!row)return;var act=row.querySelector('[aria-current="page"]');if(!act)return;var rr=row.getBoundingClientRect(),ar=act.getBoundingClientRect();if(ar.left<rr.left||ar.right>rr.right)row.scrollLeft+=(ar.left+ar.width/2)-(rr.left+rr.width/2);} show();setTimeout(show,700);new MutationObserver(function(){show();setTimeout(show,350);}).observe(document.documentElement,{attributes:true,attributeFilter:['dir','lang']});addEventListener('resize',show);})();</script>
 </body>
 </html>
